@@ -92,21 +92,58 @@
           </label>
         </div>
 
-        <div>
-          <div class="flex items-center justify-between mb-1.5">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-              <i class="fa-solid fa-shapes mr-1 text-indigo-500"></i> Filtrar por Tipo de Peça
-            </span>
-            <button onclick="resetFilters()" class="text-[11px] text-indigo-600 hover:underline font-medium">Limpar filtros</button>
-          </div>
-          <div id="filter-tipos-container" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
-        </div>
-
-        <div>
-          <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-            <i class="fa-solid fa-sparkles mr-1 text-violet-500"></i> Filtrar por Tema / Universo
+      <div>
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+            <i class="fa-solid fa-shapes mr-1 text-indigo-500"></i> Filtrar por Tipo de Peça
           </span>
-          <div id="filter-temas-container" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+          <button onclick="resetFilters()" class="text-[11px] text-indigo-600 hover:underline font-medium">Limpar filtros</button>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <div id="filter-tipos-fixed" class="shrink-0"></div>
+          <button
+            type="button"
+            onclick="scrollFilterTrack('tipos', -1)"
+            class="w-7 h-7 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0 transition"
+            title="Passar tipos para a esquerda"
+          >
+            <i class="fa-solid fa-chevron-left text-[10px]"></i>
+          </button>
+          <div id="filter-tipos-container" class="flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth py-0.5 flex-1 min-w-0"></div>
+          <button
+            type="button"
+            onclick="scrollFilterTrack('tipos', 1)"
+            class="w-7 h-7 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0 transition"
+            title="Passar tipos para a direita"
+          >
+            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+          <i class="fa-solid fa-sparkles mr-1 text-violet-500"></i> Filtrar por Tema / Universo
+        </span>
+        <div class="flex items-center gap-1.5">
+          <div id="filter-temas-fixed" class="shrink-0"></div>
+          <button
+            type="button"
+            onclick="scrollFilterTrack('temas', -1)"
+            class="w-7 h-7 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0 transition"
+            title="Passar temas para a esquerda"
+          >
+            <i class="fa-solid fa-chevron-left text-[10px]"></i>
+          </button>
+          <div id="filter-temas-container" class="flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth py-0.5 flex-1 min-w-0"></div>
+          <button
+            type="button"
+            onclick="scrollFilterTrack('temas', 1)"
+            class="w-7 h-7 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0 transition"
+            title="Passar temas para a direita"
+          >
+            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+          </button>
         </div>
       </div>
 
@@ -673,11 +710,34 @@
     }
 
     function renderFilters() {
+      const tiposFixed = document.getElementById('filter-tipos-fixed');
+      const temasFixed = document.getElementById('filter-temas-fixed');
       const tiposContainer = document.getElementById('filter-tipos-container');
       const temasContainer = document.getElementById('filter-temas-container');
 
-      const allTipos = ['Todos', ...state.tipos];
-      tiposContainer.innerHTML = allTipos.map(tipo => `
+      tiposFixed.innerHTML = `
+        <button onclick="selectFilter('tipo', 'Todos')"
+          class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${
+            state.selectedTipo === 'Todos'
+              ? 'bg-indigo-600 text-white shadow-sm'
+              : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+          }">
+          Todos
+        </button>
+      `;
+
+      temasFixed.innerHTML = `
+        <button onclick="selectFilter('tema', 'Todos')"
+          class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${
+            state.selectedTema === 'Todos'
+              ? 'bg-violet-600 text-white shadow-sm'
+              : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+          }">
+          Todos
+        </button>
+      `;
+
+      tiposContainer.innerHTML = state.tipos.map(tipo => `
         <button onclick="selectFilter('tipo', '${tipo}')"
           class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${
             state.selectedTipo === tipo
@@ -688,8 +748,7 @@
         </button>
       `).join('');
 
-      const allTemas = ['Todos', ...state.temas];
-      temasContainer.innerHTML = allTemas.map(tema => `
+      temasContainer.innerHTML = state.temas.map(tema => `
         <button onclick="selectFilter('tema', '${tema}')"
           class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${
             state.selectedTema === tema
@@ -699,6 +758,14 @@
           ${tema}
         </button>
       `).join('');
+    }
+
+    function scrollFilterTrack(group, direction) {
+      const containerId = group === 'tipos' ? 'filter-tipos-container' : 'filter-temas-container';
+      const track = document.getElementById(containerId);
+      if (!track) return;
+      const step = Math.max(140, Math.round(track.clientWidth * 0.65));
+      track.scrollBy({ left: direction * step, behavior: 'smooth' });
     }
 
     function selectFilter(category, value) {
@@ -770,7 +837,8 @@
               <h3 onclick="openDetailsModal('${p.id}')" class="font-bold text-sm text-slate-900 hover:text-indigo-600 cursor-pointer leading-snug flex-1">
                 ${tituloCard}
               </h3>
-              <p class="text-[11px] text-slate-400 font-medium mt-2">Material: ${p.material || 'PLA'}</p>
+              <p class="text-[11px] text-slate-400 font-medium mt-2">${p.tipo || ''} ${p.tema || ''} ${p.material || ''}</p>
+              
 
               <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
                 <div>
