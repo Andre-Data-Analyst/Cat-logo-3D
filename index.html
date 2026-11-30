@@ -679,7 +679,7 @@
         return `
           <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col card-hover">
             <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden cursor-pointer group" onclick="openDetailsModal('${p.id}')">
-              <img src="${imgUrl}" alt="${p.nome}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+              <img src="${imgUrl}" alt="${p.descricao}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
               <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
                 <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-indigo-600/90 text-white backdrop-blur-sm">${p.tipo}</span>
                 <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-violet-600/90 text-white backdrop-blur-sm">${p.tema}</span>
@@ -951,6 +951,9 @@
       const tipoEscolhido = inlineTipo || document.getElementById('prod-tipo').value;
       const temaEscolhido = inlineTema || document.getElementById('prod-tema').value;
 
+      const nomeDigitado = document.getElementById('prod-nome').value.trim();
+      const descricaoDigitada = document.getElementById('prod-descricao').value.trim();
+
       if (inlineTipo && !state.tipos.includes(inlineTipo)) state.tipos.push(inlineTipo);
       if (inlineTema && !state.temas.includes(inlineTema)) state.temas.push(inlineTema);
 
@@ -964,7 +967,7 @@
         disponivel: document.getElementById('prod-disponivel').value === 'true',
         imagem_url: document.getElementById('prod-imagem').value.trim(),
         link_modelo: document.getElementById('prod-link-modelo').value.trim(),
-        descricao: document.getElementById('prod-descricao').value.trim()
+        descricao: descricaoDigitada || nomeDigitado
       };
 
       const btn = document.getElementById('btn-save-product');
