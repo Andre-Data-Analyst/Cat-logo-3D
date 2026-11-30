@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo 3D & PDV Feira | Daniel Vitoriano</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .card-hover:hover { transform: translateY(-3px); box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12); }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-indigo-600 selection:text-white">
+
+  <div id="sync-banner" class="bg-slate-900 text-slate-300 text-xs py-1.5 px-4 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2 min-w-0">
+      <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+      <span id="sync-text" class="truncate">Sincronizando com Google Drive...</span>
+    </div>
+    <button onclick="syncFromGoogleSheet()" class="text-indigo-400 hover:text-indigo-300 font-medium flex items-center gap-1 shrink-0">
+      <i class="fa-solid fa-rotate"></i> Atualizar
+    </button>
+  </div>
+
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-md shadow-indigo-200">
+          <i class="fa-solid fa-cubes text-lg"></i>
+        </div>
+        <div>
+          <h1 class="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 leading-none">
+            Catálogo <span class="text-indigo-600">3D</span>
+          </h1>
+          <p class="text-[11px] text-slate-500 font-medium mt-0.5">Impressões 3D Personalizadas</p>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center bg-slate-100 p-1 rounded-xl">
+        <button onclick="switchTab('catalogo')" id="tab-btn-catalogo" class="tab-btn px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-indigo-600 shadow-sm transition">
+          <i class="fa-solid fa-store mr-1.5"></i>Catálogo
+        </button>
+        <button onclick="switchTab('vendas')" id="tab-btn-vendas" class="admin-only hidden tab-btn px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+          <i class="fa-solid fa-receipt mr-1.5"></i>Histórico de Vendas
+        </button>
+        <button onclick="switchTab('estoque')" id="tab-btn-estoque" class="admin-only hidden tab-btn px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+          <i class="fa-solid fa-boxes-stacked mr-1.5"></i>Produtos & Categorias
+        </button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-toggle-admin" onclick="toggleAdminMode()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 flex items-center gap-2 transition">
+          <i id="admin-lock-icon" class="fa-solid fa-lock text-slate-500"></i>
+          <span id="admin-btn-text">Modo Feira (PDV)</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-admin-nav" class="admin-only hidden md:hidden border-t border-slate-100 bg-slate-50 px-4 py-2 flex justify-around gap-2">
+      <button onclick="switchTab('catalogo')" class="text-xs font-bold text-indigo-600 py-1 px-3 rounded-lg bg-white shadow-sm">Catálogo</button>
+      <button onclick="switchTab('vendas')" class="text-xs font-semibold text-slate-600 py-1 px-3 rounded-lg">Vendas</button>
+      <button onclick="switchTab('estoque')" class="text-xs font-semibold text-slate-600 py-1 px-3 rounded-lg">Gerenciar</button>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <section id="view-catalogo" class="flex flex-col lg:flex-row gap-6 items-start">
+      <div class="flex-1 w-full">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm mb-5 space-y-4">
+          <div class="flex flex-col sm:flex-row gap-3">
+            <div class="relative flex-1">
+              <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+              <input
+                type="text"
+                id="search-input"
+                oninput="renderCatalog()"
+                placeholder="Buscar por nome, universo, material ou descrição..."
+                class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"
+              />
+            </div>
+            <label class="inline-flex items-center gap-2 px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 cursor-pointer select-none">
+              <input type="checkbox" id="filter-available" onchange="renderCatalog()" checked class="rounded text-indigo-600 focus:ring-indigo-500" />
+              Apenas disponíveis
+            </label>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <i class="fa-solid fa-shapes mr-1 text-indigo-500"></i> Filtrar por Tipo de Peça
+              </span>
+              <button onclick="resetFilters()" class="text-[11px] text-indigo-600 hover:underline font-medium">Limpar filtros</button>
+            </div>
+            <div id="filter-tipos-container" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+          </div>
+
+          <div>
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+              <i class="fa-solid fa-sparkles mr-1 text-violet-500"></i> Filtrar por Tema / Universo
+            </span>
+            <div id="filter-temas-container" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between mb-4 px-1">
+          <p id="catalog-count" class="text-xs font-semibold text-slate-500">Carregando catálogo...</p>
+        </div>
+
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+      </div>
+
+      <aside id="pdv-sidebar" class="admin-only hidden w-full lg:w-96 bg-white rounded-2xl border border-slate-200 shadow-lg sticky top-20 overflow-hidden">
+        <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+              <i class="fa-solid fa-cash-register"></i>
+            </div>
+            <div>
+              <h2 class="font-bold text-sm leading-tight">PDV Feirinha</h2>
+              <p class="text-[11px] text-slate-400">Carrinho & Registro na Planilha</p>
+            </div>
+          </div>
+          <button onclick="clearCart()" class="text-xs text-slate-400 hover:text-rose-400 transition" title="Limpar carrinho">
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+        </div>
+
+        <div id="cart-items-container" class="p-4 max-h-72 overflow-y-auto divide-y divide-slate-100">
+          <p class="text-center text-xs text-slate-400 py-8">Clique em "+ Vender" nos produtos para montar o pedido.</p>
+        </div>
+
+        <div class="p-4 bg-slate-50 border-t border-slate-200 space-y-3">
+          <div class="flex justify-between text-xs text-slate-600">
+            <span>Subtotal:</span>
+            <span id="cart-subtotal" class="font-semibold">R$ 0,00</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-2">
+            <label for="cart-discount" class="text-xs text-slate-600">Desconto (R$):</label>
+            <input type="number" id="cart-discount" min="0" step="0.50" value="0" oninput="updateCartTotals()" class="w-24 px-2.5 py-1 text-right text-xs font-semibold bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-500" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">Pagamento</label>
+              <select id="cart-payment" class="w-full px-2.5 py-1.5 text-xs font-semibold bg-white border border-slate-300 rounded-lg">
+                <option value="PIX">PIX</option>
+                <option value="Dinheiro">Dinheiro</option>
+                <option value="Cartão de Crédito">Crédito</option>
+                <option value="Cartão de Débito">Débito</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">Obs. (Opcional)</label>
+              <input type="text" id="cart-obs" placeholder="Ex: Cliente João" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg" />
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-200 flex items-center justify-between">
+            <span class="text-sm font-bold text-slate-800">Total a Receber:</span>
+            <span id="cart-total" class="text-xl font-extrabold text-emerald-600">R$ 0,00</span>
+          </div>
+
+          <button id="btn-finish-sale" onclick="finalizeSale()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-200 flex items-center justify-center gap-2 transition">
+            <i class="fa-solid fa-check-circle"></i> Registrar Venda na Planilha
+          </button>
+        </div>
+      </aside>
+    </section>
+
+    <section id="view-vendas" class="hidden space-y-6">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <p class="text-xs font-semibold text-slate-400 uppercase">Faturamento Registrado</p>
+          <p id="stat-total-revenue" class="text-2xl font-extrabold text-emerald-600 mt-1">R$ 0,00</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <p class="text-xs font-semibold text-slate-400 uppercase">Vendas Realizadas</p>
+          <p id="stat-total-sales" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <p class="text-xs font-semibold text-slate-400 uppercase">Ticket Médio</p>
+          <p id="stat-avg-ticket" class="text-2xl font-extrabold text-indigo-600 mt-1">R$ 0,00</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-bold text-base text-slate-900">Histórico da Aba "vendas"</h2>
+            <p class="text-xs text-slate-500">Registros sincronizados com o Google Drive</p>
+          </div>
+          <button onclick="exportSalesCSV()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-2">
+            <i class="fa-solid fa-file-csv"></i> Baixar CSV Backup
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase">
+                <th class="py-3 px-4">ID / Data & Hora</th>
+                <th class="py-3 px-4">Itens Vendidos</th>
+                <th class="py-3 px-4">Pagamento</th>
+                <th class="py-3 px-4">Desconto</th>
+                <th class="py-3 px-4 text-right">Total</th>
+              </tr>
+            </thead>
+            <tbody id="sales-table-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-estoque" class="hidden space-y-6">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="font-bold text-lg text-slate-900">Gerenciamento do Catálogo & Planilha</h2>
+          <p class="text-xs text-slate-500">Adicione, edite ou exclua itens diretamente na aba <code class="bg-slate-100 px-1.5 py-0.5 rounded text-indigo-600">produtos</code> do Google Drive.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button onclick="openConfigModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold flex items-center gap-2">
+            <i class="fa-brands fa-google-drive text-emerald-600"></i> URL da Planilha
+          </button>
+          <button onclick="openCategoriesModal()" class="px-4 py-2.5 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center gap-2">
+            <i class="fa-solid fa-tags"></i> Editar Tipos & Temas
+          </button>
+          <button onclick="openProductFormModal()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm flex items-center gap-2">
+            <i class="fa-solid fa-plus"></i> Novo Produto
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase">
+                <th class="py-3 px-4">Produto</th>
+                <th class="py-3 px-4">Tipo / Tema</th>
+                <th class="py-3 px-4">Material</th>
+                <th class="py-3 px-4">Preço</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4 text-right">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="admin-products-table" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="modal-product-form" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <h3 id="modal-product-title" class="font-bold text-base">Novo Produto 3D</h3>
+        <button onclick="closeModal('modal-product-form')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form id="product-form" onsubmit="saveProductForm(event)" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto">
+        <input type="hidden" id="prod-id" />
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nome do Produto *</label>
+          <input type="text" id="prod-nome" required placeholder="Ex: Chaveiro Chapéu de Palha Luffy" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tipo *</label>
+            <select id="prod-tipo" required class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm bg-white"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tema / Universo *</label>
+            <select id="prod-tema" required class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm bg-white"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Material</label>
+            <input type="text" id="prod-material" placeholder="Ex: PLA Silk / PETG" value="PLA" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Preço (R$) *</label>
+            <input type="number" id="prod-preco" step="0.01" min="0" required placeholder="15.00" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Disponível</label>
+            <select id="prod-disponivel" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm bg-white">
+              <option value="true">Sim (Visível)</option>
+              <option value="false">Não (Indisponível)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">URL da Imagem (Foto do Produto)</label>
+          <input type="url" id="prod-imagem" placeholder="https://..." class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Link do Modelo 3D (STL / MakerWorld / Printables)</label>
+          <input type="url" id="prod-link-modelo" placeholder="https://..." class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Descrição Detalhada</label>
+          <textarea id="prod-descricao" rows="3" placeholder="Dimensões aproximadas, acabamento, cores disponíveis..." class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm"></textarea>
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 flex justify-end gap-2">
+          <button type="button" onclick="closeModal('modal-product-form')" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-600">Cancelar</button>
+          <button type="submit" id="btn-save-product" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm">
+            Salvar na Planilha
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-categories" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <h3 class="font-bold text-base">Editar Listas de Tipos e Temas / Universos</h3>
+        <button onclick="closeModal('modal-categories')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="space-y-3">
+          <h4 class="font-bold text-sm text-indigo-600"><i class="fa-solid fa-shapes mr-1"></i> Lista de Tipos</h4>
+          <div class="flex gap-2">
+            <input type="text" id="new-tipo-input" placeholder="Novo tipo (ex: Luminária)" class="flex-1 px-3 py-1.5 border border-slate-300 rounded-lg text-xs" />
+            <button onclick="addCategoryItem('tipo')" class="px-3 py-1.5 bg-indigo-600 text-white rounded-lg text-xs font-bold">Adicionar</button>
+          </div>
+          <ul id="edit-tipos-list" class="space-y-1.5 max-h-56 overflow-y-auto border border-slate-200 rounded-xl p-2 bg-slate-50"></ul>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="font-bold text-sm text-violet-600"><i class="fa-solid fa-sparkles mr-1"></i> Lista de Temas / Universos</h4>
+          <div class="flex gap-2">
+            <input type="text" id="new-tema-input" placeholder="Novo tema (ex: Dragon Ball)" class="flex-1 px-3 py-1.5 border border-slate-300 rounded-lg text-xs" />
+            <button onclick="addCategoryItem('tema')" class="px-3 py-1.5 bg-violet-600 text-white rounded-lg text-xs font-bold">Adicionar</button>
+          </div>
+          <ul id="edit-temas-list" class="space-y-1.5 max-h-56 overflow-y-auto border border-slate-200 rounded-xl p-2 bg-slate-50"></ul>
+        </div>
+      </div>
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex justify-between items-center">
+        <span class="text-[11px] text-slate-500">Salva diretamente na aba <b>configuracoes</b> da planilha</span>
+        <button onclick="saveCategoriesToSheet()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+          Salvar Listas na Planilha
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-config" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <h3 class="font-bold text-base">Conectar Planilha do Google Drive</h3>
+        <button onclick="closeModal('modal-config')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">URL do Web App (Google Apps Script)</label>
+          <input type="url" id="sheet-api-url-input" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-xs font-mono" />
+          <p class="text-[11px] text-slate-500 mt-1.5">
+            ID de implantação atual: <code class="bg-slate-100 px-1 rounded">AKfycbzlVlnYUjIKyPGlgIzjNKHbZ-fedKQY5KecMHeK7IuMpJuIOLiX3pLnG-iqp3Fqcg5btw</code>.
+          </p>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button onclick="closeModal('modal-config')" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-600">Fechar</button>
+          <button onclick="saveApiUrl()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Salvar & Sincronizar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-details" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden" id="modal-details-content"></div>
+  </div>
+
+  <script>
+    const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbzlVlnYUjIKyPGlgIzjNKHbZ-fedKQY5KecMHeK7IuMpJuIOLiX3pLnG-iqp3Fqcg5btw/exec";
+    const ADMIN_PIN = "1234";
+    const WHATSAPP_NUMBER = "558594186677";
+
+    function readStorage(store, key, fallback = null) {
+      try {
+        const val = store.getItem(key);
+        return val !== null ? val : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function writeStorage(store, key, value) {
+      try {
+        if (value === null) store.removeItem(key);
+        else store.setItem(key, value);
+      } catch (e) {}
+    }
+
+    let state = {
+      apiUrl: readStorage(localStorage, 'catalogo3d_api_url', DEFAULT_API_URL),
+      isAdmin: readStorage(sessionStorage, 'catalogo3d_admin') === 'true',
+      selectedTipo: 'Todos',
+      selectedTema: 'Todos',
+      tipos: ['Chaveiro', 'Action Figure', 'Decoração', 'Utilidade', 'Suporte'],
+      temas: ['One Piece', 'Naruto', 'Marvel', 'Pokémon', 'Games', 'Minimalista', 'Geral'],
+      produtos: [],
+      vendas: [],
+      cart: []
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateAdminUI();
+      renderFilters();
+      renderCatalog();
+      if (state.apiUrl) {
+        syncFromGoogleSheet();
+      }
+    });
+
+    async function syncFromGoogleSheet() {
+      if (!state.apiUrl) {
+        setSyncStatus('local', 'Modo Local (Configure a URL da Planilha Google no Modo Feira)');
+        return;
+      }
+
+      setSyncStatus('loading', 'Sincronizando com Google Drive...');
+      try {
+        const sep = state.apiUrl.includes('?') ? '&' : '?';
+        const response = await fetch(`${state.apiUrl}${sep}_t=${Date.now()}`, {
+          method: 'GET',
+          redirect: 'follow'
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const rawText = await response.text();
+        let data;
+        try {
+          data = JSON.parse(rawText);
+        } catch (parseErr) {
+          throw new Error('Resposta não é JSON (verifique se "Quem tem acesso" está em Qualquer pessoa)');
+        }
+
+        if (data.status === 'success') {
+          state.produtos = data.produtos || [];
+          if (Array.isArray(data.tipos) && data.tipos.length) state.tipos = data.tipos;
+          if (Array.isArray(data.temas) && data.temas.length) state.temas = data.temas;
+          state.vendas = data.vendas || [];
+
+          renderFilters();
+          renderCatalog();
+          renderAdminProductsTable();
+          renderSalesTable();
+          setSyncStatus('connected', `Conectado ao Google Sheets (${state.produtos.length} produtos)`);
+        } else {
+          throw new Error(data.message || 'Erro retornado pelo Apps Script');
+        }
+      } catch (err) {
+        console.error(err);
+        setSyncStatus('error', `Erro: ${err.message}`);
+      }
+    }
+
+    async function postToSheet(payload) {
+      if (!state.apiUrl) {
+        alert('Configure primeiro a URL da Planilha Google em "Produtos & Categorias > URL da Planilha".');
+        return null;
+      }
+      setSyncStatus('loading', 'Salvando na planilha do Google Drive...');
+      try {
+        const response = await fetch(state.apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+          redirect: 'follow'
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const rawText = await response.text();
+        const res = JSON.parse(rawText);
+        if (res.status === 'success') {
+          setSyncStatus('connected', 'Dados salvos na planilha com sucesso!');
+          return res;
+        } else {
+          throw new Error(res.message || 'Falha ao salvar');
+        }
+      } catch (err) {
+        setSyncStatus('error', `Erro ao gravar: ${err.message}`);
+        alert('Erro ao comunicar com a planilha: ' + err.message);
+        return null;
+      }
+    }
+
+    function setSyncStatus(type, text) {
+      const dot = document.getElementById('sync-dot');
+      const label = document.getElementById('sync-text');
+      label.textContent = text;
+      dot.className = 'w-2 h-2 rounded-full shrink-0 ' + (
+        type === 'connected' ? 'bg-emerald-400' :
+        type === 'loading' ? 'bg-sky-400 animate-ping' :
+        type === 'error' ? 'bg-rose-500' : 'bg-amber-400'
+      );
+    }
+
+    function toggleAdminMode() {
+      if (state.isAdmin) {
+        state.isAdmin = false;
+        writeStorage(sessionStorage, 'catalogo3d_admin', null);
+        switchTab('catalogo');
+        updateAdminUI();
+      } else {
+        const pin = prompt('Digite o PIN');
+        if (pin === ADMIN_PIN) {
+          state.isAdmin = true;
+          writeStorage(sessionStorage, 'catalogo3d_admin', 'true');
+          updateAdminUI();
+          renderAdminProductsTable();
+          renderSalesTable();
+        } else if (pin !== null) {
+          alert('PIN incorreto.');
+        }
+      }
+    }
+
+    function updateAdminUI() {
+      const adminEls = document.querySelectorAll('.admin-only');
+      adminEls.forEach(el => {
+        if (state.isAdmin) el.classList.remove('hidden');
+        else el.classList.add('hidden');
+      });
+
+      const icon = document.getElementById('admin-lock-icon');
+      const text = document.getElementById('admin-btn-text');
+      const btn = document.getElementById('btn-toggle-admin');
+
+      if (state.isAdmin) {
+        icon.className = 'fa-solid fa-lock-open text-emerald-600';
+        text.textContent = 'Sair do Modo Feira';
+        btn.classList.add('border-emerald-300', 'bg-emerald-50', 'text-emerald-800');
+      } else {
+        icon.className = 'fa-solid fa-lock text-slate-500';
+        text.textContent = 'Modo Feira (PDV)';
+        btn.classList.remove('border-emerald-300', 'bg-emerald-50', 'text-emerald-800');
+      }
+      renderCatalog();
+    }
+
+    function switchTab(tabName) {
+      ['catalogo', 'vendas', 'estoque'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.add('hidden');
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (btn) {
+          btn.classList.remove('bg-white', 'text-indigo-600', 'shadow-sm');
+          btn.classList.add('text-slate-600');
+        }
+      });
+      document.getElementById(`view-${tabName}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-white', 'text-indigo-600', 'shadow-sm');
+        activeBtn.classList.remove('text-slate-600');
+      }
+    }
+
+    function renderFilters() {
+      const tiposContainer = document.getElementById('filter-tipos-container');
+      const temasContainer = document.getElementById('filter-temas-container');
+
+      const allTipos = ['Todos', ...state.tipos];
+      tiposContainer.innerHTML = allTipos.map(tipo => `
+        <button onclick="selectFilter('tipo', '${tipo}')"
+          class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${
+            state.selectedTipo === tipo
+              ? 'bg-indigo-600 text-white shadow-sm'
+              : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+          }">
+          ${tipo}
+        </button>
+      `).join('');
+
+      const allTemas = ['Todos', ...state.temas];
+      temasContainer.innerHTML = allTemas.map(tema => `
+        <button onclick="selectFilter('tema', '${tema}')"
+          class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${
+            state.selectedTema === tema
+              ? 'bg-violet-600 text-white shadow-sm'
+              : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+          }">
+          ${tema}
+        </button>
+      `).join('');
+    }
+
+    function selectFilter(category, value) {
+      if (category === 'tipo') state.selectedTipo = value;
+      if (category === 'tema') state.selectedTema = value;
+      renderFilters();
+      renderCatalog();
+    }
+
+    function resetFilters() {
+      state.selectedTipo = 'Todos';
+      state.selectedTema = 'Todos';
+      document.getElementById('search-input').value = '';
+      renderFilters();
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const query = document.getElementById('search-input').value.toLowerCase().trim();
+      const onlyAvailable = document.getElementById('filter-available').checked;
+
+      const filtered = state.produtos.filter(p => {
+        if (onlyAvailable && !p.disponivel) return false;
+        if (state.selectedTipo !== 'Todos' && p.tipo !== state.selectedTipo) return false;
+        if (state.selectedTema !== 'Todos' && p.tema !== state.selectedTema) return false;
+        if (query) {
+          const hay = `${p.nome} ${p.tipo} ${p.tema} ${p.material} ${p.descricao}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('catalog-count').textContent = `${filtered.length} ${filtered.length === 1 ? 'peça encontrada' : 'peças encontradas'}`;
+
+      const grid = document.getElementById('products-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-12 text-center">
+            <i class="fa-solid fa-box-open text-3xl text-slate-300 mb-3"></i>
+            <p class="text-sm font-bold text-slate-700">Nenhum produto encontrado com esses filtros.</p>
+            <button onclick="resetFilters()" class="mt-3 text-xs font-bold text-indigo-600 hover:underline">Limpar todos os filtros</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const precoNum = Number(p.preco) || 0;
+        const imgUrl = p.imagem_url || 'https://placehold.co/600x450/e2e8f0/64748b?text=Impressao+3D';
+        const whatsMsg = encodeURIComponent(`Olá! Vi o item "${p.nome}" (R$ ${precoNum.toFixed(2)}) no Catálogo 3D e gostaria de encomendar.`);
+
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col card-hover">
+            <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden cursor-pointer group" onclick="openDetailsModal('${p.id}')">
+              <img src="${imgUrl}" alt="${p.nome}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+              <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-indigo-600/90 text-white backdrop-blur-sm">${p.tipo}</span>
+                <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-violet-600/90 text-white backdrop-blur-sm">${p.tema}</span>
+              </div>
+              ${!p.disponivel ? `<span class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-rose-600 text-white">Sob Encomenda</span>` : ''}
+            </div>
+
+            <div class="p-4 flex-1 flex flex-col">
+              <div class="flex items-start justify-between gap-2">
+                <h3 onclick="openDetailsModal('${p.id}')" class="font-bold text-sm text-slate-900 hover:text-indigo-600 cursor-pointer line-clamp-2 leading-snug">
+                  ${p.nome}
+                </h3>
+              </div>
+              <p class="text-[11px] text-slate-400 font-medium mt-1">Material: ${p.material || 'PLA'}</p>
+              <p class="text-xs text-slate-500 mt-2 line-clamp-2 flex-1">${p.descricao || 'Peça impressa em 3D com acabamento de alta precisão.'}</p>
+
+              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                <div>
+                  <span class="block text-[10px] text-slate-400 font-semibold uppercase">Valor</span>
+                  <span class="text-base font-extrabold text-slate-900">R$ ${precoNum.toFixed(2).replace('.', ',')}</span>
+                </div>
+
+                ${state.isAdmin ? `
+                  <button onclick="addToCart('${p.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-cart-plus"></i> Vender
+                  </button>
+                ` : `
+                  <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${whatsMsg}" target="_blank" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold flex items-center gap-1.5 transition">
+                    <i class="fa-brands fa-whatsapp text-sm"></i> Pedir
+                  </a>
+                `}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openDetailsModal(id) {
+      const p = state.produtos.find(item => String(item.id) === String(id));
+      if (!p) return;
+      const precoNum = Number(p.preco) || 0;
+      const imgUrl = p.imagem_url || 'https://placehold.co/600x450/e2e8f0/64748b?text=Impressao+3D';
+      const whatsMsg = encodeURIComponent(`Olá! Tenho interesse no produto "${p.nome}" (R$ ${precoNum.toFixed(2)}) do Catálogo 3D.`);
+
+      document.getElementById('modal-details-content').innerHTML = `
+        <div class="relative aspect-video bg-slate-100">
+          <img src="${imgUrl}" alt="${p.nome}" class="w-full h-full object-cover" />
+          <button onclick="closeModal('modal-details')" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-slate-900/70 text-white flex items-center justify-center hover:bg-slate-900">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="p-6 space-y-4">
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700">${p.tipo}</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-violet-50 text-violet-700">${p.tema}</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600">Material: ${p.material || 'PLA'}</span>
+          </div>
+          <h3 class="text-xl font-extrabold text-slate-900">${p.nome}</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">${p.descricao || 'Sem descrição adicional.'}</p>
+          ${p.link_modelo ? `<a href="${p.link_modelo}" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 hover:underline"><i class="fa-solid fa-cube"></i> Ver referência do modelo 3D</a>` : ''}
+          <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+            <div>
+              <span class="text-xs text-slate-400 block">Preço unitário</span>
+              <span class="text-2xl font-extrabold text-slate-900">R$ ${precoNum.toFixed(2).replace('.', ',')}</span>
+            </div>
+            <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${whatsMsg}" target="_blank" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold flex items-center gap-2">
+              <i class="fa-brands fa-whatsapp text-lg"></i> Encomendar no WhatsApp
+            </a>
+          </div>
+        </div>
+      `;
+      document.getElementById('modal-details').classList.remove('hidden');
+    }
+
+    function addToCart(id) {
+      const prod = state.produtos.find(p => String(p.id) === String(id));
+      if (!prod) return;
+      const existing = state.cart.find(c => String(c.id) === String(id));
+      if (existing) {
+        existing.qtd += 1;
+      } else {
+        state.cart.push({ id: prod.id, nome: prod.nome, preco: Number(prod.preco) || 0, qtd: 1 });
+      }
+      renderCart();
+    }
+
+    function updateCartQty(id, delta) {
+      const idx = state.cart.findIndex(c => String(c.id) === String(id));
+      if (idx === -1) return;
+      state.cart[idx].qtd += delta;
+      if (state.cart[idx].qtd <= 0) state.cart.splice(idx, 1);
+      renderCart();
+    }
+
+    function clearCart() {
+      state.cart = [];
+      document.getElementById('cart-discount').value = 0;
+      document.getElementById('cart-obs').value = '';
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items-container');
+      if (state.cart.length === 0) {
+        container.innerHTML = `<p class="text-center text-xs text-slate-400 py-8">Clique em "+ Vender" nos produtos para montar o pedido.</p>`;
+        updateCartTotals();
+        return;
+      }
+
+      container.innerHTML = state.cart.map(item => `
+        <div class="py-2.5 flex items-center justify-between gap-2">
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-bold text-slate-800 truncate">${item.nome}</p>
+            <p class="text-[11px] text-slate-500">R$ ${item.preco.toFixed(2)} un.</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="updateCartQty('${item.id}', -1)" class="w-6 h-6 rounded-md bg-slate-100 hover:bg-slate-200 text-xs font-bold">-</button>
+            <span class="w-5 text-center text-xs font-bold">${item.qtd}</span>
+            <button onclick="updateCartQty('${item.id}', 1)" class="w-6 h-6 rounded-md bg-slate-100 hover:bg-slate-200 text-xs font-bold">+</button>
+          </div>
+          <span class="text-xs font-extrabold text-slate-900 w-16 text-right">R$ ${(item.preco * item.qtd).toFixed(2)}</span>
+        </div>
+      `).join('');
+
+      updateCartTotals();
+    }
+
+    function updateCartTotals() {
+      const subtotal = state.cart.reduce((sum, i) => sum + (i.preco * i.qtd), 0);
+      const discount = parseFloat(document.getElementById('cart-discount').value) || 0;
+      const total = Math.max(0, subtotal - discount);
+
+      document.getElementById('cart-subtotal').textContent = `R$ ${subtotal.toFixed(2).replace('.', ',')}`;
+      document.getElementById('cart-total').textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+    }
+
+    async function finalizeSale() {
+      if (state.cart.length === 0) {
+        alert('Adicione pelo menos um produto ao carrinho.');
+        return;
+      }
+
+      const subtotal = state.cart.reduce((sum, i) => sum + (i.preco * i.qtd), 0);
+      const desconto = parseFloat(document.getElementById('cart-discount').value) || 0;
+      const total = Math.max(0, subtotal - desconto);
+      const pagamento = document.getElementById('cart-payment').value;
+      const observacoes = document.getElementById('cart-obs').value.trim();
+
+      const btn = document.getElementById('btn-finish-sale');
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Registrando...`;
+
+      const res = await postToSheet({
+        action: 'register_sale',
+        sale: {
+          itens: state.cart,
+          subtotal,
+          desconto,
+          total,
+          pagamento,
+          observacoes
+        }
+      });
+
+      btn.disabled = false;
+      btn.innerHTML = `<i class="fa-solid fa-check-circle"></i> Registrar Venda na Planilha`;
+
+      if (res) {
+        alert(`Venda ${res.id_venda} registrada com sucesso na planilha!`);
+        clearCart();
+        syncFromGoogleSheet();
+      }
+    }
+
+    function renderAdminProductsTable() {
+      const tbody = document.getElementById('admin-products-table');
+      tbody.innerHTML = state.produtos.map(p => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3 px-4 font-bold text-slate-900">${p.nome}</td>
+          <td class="py-3 px-4">
+            <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 font-semibold">${p.tipo}</span>
+            <span class="px-2 py-0.5 rounded bg-violet-50 text-violet-700 font-semibold ml-1">${p.tema}</span>
+          </td>
+          <td class="py-3 px-4 text-slate-600">${p.material || '-'}</td>
+          <td class="py-3 px-4 font-bold text-slate-900">R$ ${(Number(p.preco) || 0).toFixed(2)}</td>
+          <td class="py-3 px-4">
+            ${p.disponivel
+              ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold">Disponível</span>'
+              : '<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-bold">Indisponível</span>'}
+          </td>
+          <td class="py-3 px-4 text-right space-x-2">
+            <button onclick="openProductFormModal('${p.id}')" class="text-indigo-600 hover:text-indigo-800 font-bold" title="Editar">
+              <i class="fa-solid fa-pen-to-square"></i>
+            </button>
+            <button onclick="deleteProduct('${p.id}', '${p.nome}')" class="text-rose-600 hover:text-rose-800 font-bold" title="Excluir">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openProductFormModal(id = null) {
+      const tipoSel = document.getElementById('prod-tipo');
+      const temaSel = document.getElementById('prod-tema');
+      tipoSel.innerHTML = state.tipos.map(t => `<option value="${t}">${t}</option>`).join('');
+      temaSel.innerHTML = state.temas.map(t => `<option value="${t}">${t}</option>`).join('');
+
+      if (id) {
+        const p = state.produtos.find(item => String(item.id) === String(id));
+        document.getElementById('modal-product-title').textContent = 'Editar Produto';
+        document.getElementById('prod-id').value = p.id;
+        document.getElementById('prod-nome').value = p.nome;
+        tipoSel.value = p.tipo;
+        temaSel.value = p.tema;
+        document.getElementById('prod-material').value = p.material || 'PLA';
+        document.getElementById('prod-preco').value = p.preco;
+        document.getElementById('prod-disponivel').value = String(p.disponivel);
+        document.getElementById('prod-imagem').value = p.imagem_url || '';
+        document.getElementById('prod-link-modelo').value = p.link_modelo || '';
+        document.getElementById('prod-descricao').value = p.descricao || '';
+      } else {
+        document.getElementById('modal-product-title').textContent = 'Novo Produto 3D';
+        document.getElementById('product-form').reset();
+        document.getElementById('prod-id').value = '';
+      }
+      document.getElementById('modal-product-form').classList.remove('hidden');
+    }
+
+    async function saveProductForm(e) {
+      e.preventDefault();
+      const product = {
+        id: document.getElementById('prod-id').value || null,
+        nome: document.getElementById('prod-nome').value.trim(),
+        tipo: document.getElementById('prod-tipo').value,
+        tema: document.getElementById('prod-tema').value,
+        material: document.getElementById('prod-material').value.trim(),
+        preco: parseFloat(document.getElementById('prod-preco').value) || 0,
+        disponivel: document.getElementById('prod-disponivel').value === 'true',
+        imagem_url: document.getElementById('prod-imagem').value.trim(),
+        link_modelo: document.getElementById('prod-link-modelo').value.trim(),
+        descricao: document.getElementById('prod-descricao').value.trim()
+      };
+
+      const btn = document.getElementById('btn-save-product');
+      btn.disabled = true;
+      btn.textContent = 'Salvando...';
+
+      const res = await postToSheet({ action: 'save_product', product });
+
+      btn.disabled = false;
+      btn.textContent = 'Salvar na Planilha';
+
+      if (res) {
+        closeModal('modal-product-form');
+        syncFromGoogleSheet();
+      }
+    }
+
+    async function deleteProduct(id, nome) {
+      if (!confirm(`Tem certeza que deseja excluir "${nome}" da planilha?`)) return;
+      const res = await postToSheet({ action: 'delete_product', id });
+      if (res) syncFromGoogleSheet();
+    }
+
+    function openCategoriesModal() {
+      renderCategoriesEditor();
+      document.getElementById('modal-categories').classList.remove('hidden');
+    }
+
+    function renderCategoriesEditor() {
+      document.getElementById('edit-tipos-list').innerHTML = state.tipos.map((t, i) => `
+        <li class="flex items-center justify-between bg-white px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold">
+          <span>${t}</span>
+          <button onclick="removeCategoryItem('tipo', ${i})" class="text-rose-500 hover:text-rose-700"><i class="fa-solid fa-trash"></i></button>
+        </li>
+      `).join('');
+
+      document.getElementById('edit-temas-list').innerHTML = state.temas.map((t, i) => `
+        <li class="flex items-center justify-between bg-white px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold">
+          <span>${t}</span>
+          <button onclick="removeCategoryItem('tema', ${i})" class="text-rose-500 hover:text-rose-700"><i class="fa-solid fa-trash"></i></button>
+        </li>
+      `).join('');
+    }
+
+    function addCategoryItem(kind) {
+      const input = document.getElementById(kind === 'tipo' ? 'new-tipo-input' : 'new-tema-input');
+      const val = input.value.trim();
+      if (!val) return;
+      if (kind === 'tipo' && !state.tipos.includes(val)) state.tipos.push(val);
+      if (kind === 'tema' && !state.temas.includes(val)) state.temas.push(val);
+      input.value = '';
+      renderCategoriesEditor();
+    }
+
+    function removeCategoryItem(kind, index) {
+      if (kind === 'tipo') state.tipos.splice(index, 1);
+      if (kind === 'tema') state.temas.splice(index, 1);
+      renderCategoriesEditor();
+    }
+
+    async function saveCategoriesToSheet() {
+      const res = await postToSheet({
+        action: 'save_categories',
+        tipos: state.tipos,
+        temas: state.temas
+      });
+      if (res) {
+        renderFilters();
+        closeModal('modal-categories');
+      }
+    }
+
+    function renderSalesTable() {
+      const tbody = document.getElementById('sales-table-body');
+      let totalRev = 0;
+
+      tbody.innerHTML = state.vendas.map(v => {
+        const val = parseFloat(v.total_final) || 0;
+        totalRev += val;
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-4">
+              <span class="font-bold text-slate-800 block">${v.id_venda || '-'}</span>
+              <span class="text-[11px] text-slate-400">${v.data_hora || ''}</span>
+            </td>
+            <td class="py-3 px-4 text-slate-700 max-w-xs">${v.itens_resumo || '-'}</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-slate-100 font-semibold">${v.forma_pagamento || '-'}</span></td>
+            <td class="py-3 px-4 text-slate-500">R$ ${(parseFloat(v.desconto) || 0).toFixed(2)}</td>
+            <td class="py-3 px-4 text-right font-extrabold text-emerald-600">R$ ${val.toFixed(2)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('stat-total-revenue').textContent = `R$ ${totalRev.toFixed(2).replace('.', ',')}`;
+      document.getElementById('stat-total-sales').textContent = state.vendas.length;
+      const avg = state.vendas.length ? (totalRev / state.vendas.length) : 0;
+      document.getElementById('stat-avg-ticket').textContent = `R$ ${avg.toFixed(2).replace('.', ',')}`;
+    }
+
+    function exportSalesCSV() {
+      if (!state.vendas.length) return alert('Nenhuma venda para exportar.');
+      const headers = ['ID Venda', 'Data e Hora', 'Itens', 'Subtotal', 'Desconto', 'Total', 'Pagamento', 'Observacoes'];
+      const rows = state.vendas.map(v => [
+        v.id_venda, v.data_hora, `"${v.itens_resumo}"`, v.subtotal, v.desconto, v.total_final, v.forma_pagamento, `"${v.observacoes || ''}"`
+      ]);
+      const csv = [headers.join(';'), ...rows.map(r => r.join(';'))].join('\n');
+      const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `vendas_catalogo_3d.csv`;
+      link.click();
+    }
+
+    function openConfigModal() {
+      document.getElementById('sheet-api-url-input').value = state.apiUrl;
+      document.getElementById('modal-config').classList.remove('hidden');
+    }
+
+    function saveApiUrl() {
+      const url = document.getElementById('sheet-api-url-input').value.trim();
+      state.apiUrl = url;
+      writeStorage(localStorage, 'catalogo3d_api_url', url);
+      closeModal('modal-config');
+      syncFromGoogleSheet();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
