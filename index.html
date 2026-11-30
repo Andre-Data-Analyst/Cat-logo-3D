@@ -257,8 +257,11 @@
       </div>
 
       <div class="flex items-center justify-between gap-2">
-        <label for="cart-discount" class="text-xs text-slate-600">Desconto (R$):</label>
-        <input type="number" id="cart-discount" min="0" step="0.50" value="0" oninput="updateCartTotals()" class="w-24 px-2.5 py-1 text-right text-xs font-semibold bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-500" />
+        <div class="flex items-center gap-2">
+          <label for="cart-discount" class="text-xs text-slate-600">Desconto (%):</label>
+          <input type="number" id="cart-discount" min="0" max="100" step="1" value="0" oninput="updateCartTotals()" class="w-20 px-2.5 py-1 text-right text-xs font-semibold bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-500" />
+        </div>
+        <span id="cart-discount-value" class="text-xs font-bold text-rose-600">- R$ 0,00</span>
       </div>
 
       <div class="grid grid-cols-2 gap-2">
@@ -892,12 +895,22 @@
       updateCartTotals();
     }
 
+    function getDiscountCalculation(subtotal) {
+      const inputEl = document.getElementById('cart-discount');
+      let rawPercent = parseNumberBR(inputEl ? inputEl.value : 0);
+      if (rawPercent < 0) rawPercent = 0;
+      if (rawPercent > 100) rawPercent = 100;
+      const discountAmount = subtotal * (rawPercent / 100);
+      const total = Math.max(0, subtotal - discountAmount);
+      return { percent: rawPercent, discountAmount, total };
+    }
+
     function updateCartTotals() {
       const subtotal = state.cart.reduce((sum, i) => sum + (i.preco * i.qtd), 0);
-      const discount = parseNumberBR(document.getElementById('cart-discount').value);
-      const total = Math.max(0, subtotal - discount);
+      const { discountAmount, total } = getDiscountCalculation(subtotal);
 
       document.getElementById('cart-subtotal').textContent = `R$ ${subtotal.toFixed(2).replace('.', ',')}`;
+      document.getElementById('cart-discount-value').textContent = `- R$ ${discountAmount.toFixed(2).replace('.', ',')}`;
       document.getElementById('cart-total').textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
     }
 
@@ -908,8 +921,7 @@
       }
 
       const subtotal = state.cart.reduce((sum, i) => sum + (i.preco * i.qtd), 0);
-      const desconto = parseNumberBR(document.getElementById('cart-discount').value);
-      const total = Math.max(0, subtotal - desconto);
+      const { discountAmount, total } = getDiscountCalculation(subtotal);
       const pagamento = document.getElementById('cart-payment').value;
       const observacoes = document.getElementById('cart-obs').value.trim();
 
@@ -922,7 +934,7 @@
         sale: {
           itens: state.cart,
           subtotal,
-          desconto,
+          desconto: discountAmount,
           total,
           pagamento,
           observacoes
