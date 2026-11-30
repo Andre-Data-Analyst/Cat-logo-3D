@@ -71,110 +71,50 @@
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24">
 
-    <section id="view-catalogo" class="flex flex-col lg:flex-row gap-6 items-start">
-      <div class="flex-1 w-full">
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm mb-5 space-y-4">
-          <div class="flex flex-col sm:flex-row gap-3">
-            <div class="relative flex-1">
-              <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-              <input
-                type="text"
-                id="search-input"
-                oninput="renderCatalog()"
-                placeholder="Buscar por descrição, universo, material ou código..."
-                class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"
-              />
-            </div>
-            <label class="inline-flex items-center gap-2 px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 cursor-pointer select-none">
-              <input type="checkbox" id="filter-available" onchange="renderCatalog()" checked class="rounded text-indigo-600 focus:ring-indigo-500" />
-              Apenas disponíveis
-            </label>
+    <section id="view-catalogo" class="w-full">
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm mb-5 space-y-4">
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input
+              type="text"
+              id="search-input"
+              oninput="renderCatalog()"
+              placeholder="Buscar por descrição, universo, material ou código..."
+              class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"
+            />
           </div>
+          <label class="inline-flex items-center gap-2 px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 cursor-pointer select-none">
+            <input type="checkbox" id="filter-available" onchange="renderCatalog()" checked class="rounded text-indigo-600 focus:ring-indigo-500" />
+            Apenas disponíveis
+          </label>
+        </div>
 
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                <i class="fa-solid fa-shapes mr-1 text-indigo-500"></i> Filtrar por Tipo de Peça
-              </span>
-              <button onclick="resetFilters()" class="text-[11px] text-indigo-600 hover:underline font-medium">Limpar filtros</button>
-            </div>
-            <div id="filter-tipos-container" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
-          </div>
-
-          <div>
-            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-              <i class="fa-solid fa-sparkles mr-1 text-violet-500"></i> Filtrar por Tema / Universo
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              <i class="fa-solid fa-shapes mr-1 text-indigo-500"></i> Filtrar por Tipo de Peça
             </span>
-            <div id="filter-temas-container" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+            <button onclick="resetFilters()" class="text-[11px] text-indigo-600 hover:underline font-medium">Limpar filtros</button>
           </div>
+          <div id="filter-tipos-container" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
         </div>
 
-        <div class="flex items-center justify-between mb-4 px-1">
-          <p id="catalog-count" class="text-xs font-semibold text-slate-500">Carregando catálogo...</p>
+        <div>
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+            <i class="fa-solid fa-sparkles mr-1 text-violet-500"></i> Filtrar por Tema / Universo
+          </span>
+          <div id="filter-temas-container" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
         </div>
-
-        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5"></div>
       </div>
 
-      <aside id="pdv-sidebar" class="admin-only hidden w-full lg:w-96 bg-white rounded-2xl border border-slate-200 shadow-lg sticky top-20 overflow-hidden">
-        <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
-          <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
-              <i class="fa-solid fa-cash-register"></i>
-            </div>
-            <div>
-              <h2 class="font-bold text-sm leading-tight">PDV Feirinha</h2>
-              <p class="text-[11px] text-slate-400">Carrinho & Registro na Planilha</p>
-            </div>
-          </div>
-          <button onclick="clearCart()" class="text-xs text-slate-400 hover:text-rose-400 transition" title="Limpar carrinho">
-            <i class="fa-solid fa-trash-can"></i>
-          </button>
-        </div>
+      <div class="flex items-center justify-between mb-4 px-1">
+        <p id="catalog-count" class="text-xs font-semibold text-slate-500">Carregando catálogo...</p>
+      </div>
 
-        <div id="cart-items-container" class="p-4 max-h-72 overflow-y-auto divide-y divide-slate-100">
-          <p class="text-center text-xs text-slate-400 py-8">Clique em "+ Vender" nos produtos para montar o pedido.</p>
-        </div>
-
-        <div class="p-4 bg-slate-50 border-t border-slate-200 space-y-3">
-          <div class="flex justify-between text-xs text-slate-600">
-            <span>Subtotal:</span>
-            <span id="cart-subtotal" class="font-semibold">R$ 0,00</span>
-          </div>
-
-          <div class="flex items-center justify-between gap-2">
-            <label for="cart-discount" class="text-xs text-slate-600">Desconto (R$):</label>
-            <input type="number" id="cart-discount" min="0" step="0.50" value="0" oninput="updateCartTotals()" class="w-24 px-2.5 py-1 text-right text-xs font-semibold bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-500" />
-          </div>
-
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-500 mb-1">Pagamento</label>
-              <select id="cart-payment" class="w-full px-2.5 py-1.5 text-xs font-semibold bg-white border border-slate-300 rounded-lg">
-                <option value="PIX">PIX</option>
-                <option value="Dinheiro">Dinheiro</option>
-                <option value="Cartão de Crédito">Crédito</option>
-                <option value="Cartão de Débito">Débito</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-500 mb-1">Obs. (Opcional)</label>
-              <input type="text" id="cart-obs" placeholder="Ex: Cliente João" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg" />
-            </div>
-          </div>
-
-          <div class="pt-2 border-t border-slate-200 flex items-center justify-between">
-            <span class="text-sm font-bold text-slate-800">Total a Receber:</span>
-            <span id="cart-total" class="text-xl font-extrabold text-emerald-600">R$ 0,00</span>
-          </div>
-
-          <button id="btn-finish-sale" onclick="finalizeSale()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-200 flex items-center justify-center gap-2 transition">
-            <i class="fa-solid fa-check-circle"></i> Registrar Venda na Planilha
-          </button>
-        </div>
-      </aside>
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
     </section>
 
     <section id="view-vendas" class="hidden space-y-6">
@@ -259,6 +199,94 @@
     </section>
 
   </main>
+
+  <!-- BOTÃO FLUTUANTE DO CARRINHO PDV (MINIMIZADO) -->
+  <button
+    id="floating-cart-btn"
+    onclick="expandFloatingPDV()"
+    class="admin-only hidden fixed bottom-5 right-5 z-40 px-4 py-3.5 rounded-2xl bg-slate-900 hover:bg-indigo-600 text-white shadow-2xl border border-slate-700/80 flex items-center gap-3 transition active:scale-95"
+    title="Abrir carrinho do PDV"
+  >
+    <div class="relative flex items-center justify-center">
+      <i class="fa-solid fa-cart-shopping text-lg text-emerald-400"></i>
+      <span
+        id="floating-cart-badge"
+        class="ml-1.5 min-w-5 h-5 px-1.5 rounded-full bg-emerald-500 text-slate-950 text-[11px] font-extrabold flex items-center justify-center shadow"
+      >0</span>
+    </div>
+    <span class="text-xs font-bold tracking-wide">PDV</span>
+  </button>
+
+  <!-- PAINEL FLUTUANTE EXPANDIDO DO PDV -->
+  <aside
+    id="pdv-floating-panel"
+    class="admin-only hidden fixed bottom-4 right-4 left-4 sm:left-auto sm:w-96 z-50 bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[82vh]"
+  >
+    <div class="bg-slate-900 text-white px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-cash-register"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h2 class="font-bold text-sm leading-tight truncate">PDV Feirinha</h2>
+            <span id="panel-cart-badge" class="px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 text-[10px] font-extrabold">0 itens</span>
+          </div>
+          <p class="text-[11px] text-slate-400 truncate">Carrinho flutuante • Planilha Google</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="clearCart()" class="w-8 h-8 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800 flex items-center justify-center transition" title="Limpar carrinho">
+          <i class="fa-solid fa-trash-can text-xs"></i>
+        </button>
+        <button onclick="minimizeFloatingPDV()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center transition" title="Minimizar carrinho para adicionar mais itens">
+          <i class="fa-solid fa-minus text-xs"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="cart-items-container" class="p-4 flex-1 overflow-y-auto divide-y divide-slate-100 min-h-[120px]">
+      <p class="text-center text-xs text-slate-400 py-6">Clique em "+ Vender" nos produtos para montar o pedido.</p>
+    </div>
+
+    <div class="p-4 bg-slate-50 border-t border-slate-200 space-y-3 shrink-0">
+      <div class="flex justify-between text-xs text-slate-600">
+        <span>Subtotal:</span>
+        <span id="cart-subtotal" class="font-semibold">R$ 0,00</span>
+      </div>
+
+      <div class="flex items-center justify-between gap-2">
+        <label for="cart-discount" class="text-xs text-slate-600">Desconto (R$):</label>
+        <input type="number" id="cart-discount" min="0" step="0.50" value="0" oninput="updateCartTotals()" class="w-24 px-2.5 py-1 text-right text-xs font-semibold bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-500" />
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-500 mb-1">Pagamento</label>
+          <select id="cart-payment" class="w-full px-2.5 py-1.5 text-xs font-semibold bg-white border border-slate-300 rounded-lg">
+            <option value="PIX">PIX</option>
+            <option value="Dinheiro">Dinheiro</option>
+            <option value="Cartão de Crédito">Crédito</option>
+            <option value="Cartão de Débito">Débito</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-500 mb-1">Obs. (Opcional)</label>
+          <input type="text" id="cart-obs" placeholder="Ex: Cliente João" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg" />
+        </div>
+      </div>
+
+      <div class="pt-2 border-t border-slate-200 flex items-center justify-between">
+        <span class="text-sm font-bold text-slate-800">Total a Receber:</span>
+        <span id="cart-total" class="text-xl font-extrabold text-emerald-600">R$ 0,00</span>
+      </div>
+
+      <button id="btn-finish-sale" onclick="finalizeSale()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-200 flex items-center justify-center gap-2 transition">
+        <i class="fa-solid fa-check-circle"></i> Registrar Venda na Planilha
+      </button>
+    </div>
+  </aside>
 
   <div id="modal-product-form" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden">
@@ -432,6 +460,7 @@
     let state = {
       apiUrl: readStorage(localStorage, 'catalogo3d_api_url', DEFAULT_API_URL),
       isAdmin: readStorage(sessionStorage, 'catalogo3d_admin') === 'true',
+      pdvExpanded: false,
       selectedTipo: 'Todos',
       selectedTema: 'Todos',
       tipos: ['Chaveiro', 'Action Figure', 'Decoração', 'Utilidade', 'Suporte'],
@@ -445,6 +474,7 @@
       updateAdminUI();
       renderFilters();
       renderCatalog();
+      renderCart();
       if (state.apiUrl) {
         syncFromGoogleSheet();
       }
@@ -543,6 +573,7 @@
     function toggleAdminMode() {
       if (state.isAdmin) {
         state.isAdmin = false;
+        state.pdvExpanded = false;
         writeStorage(sessionStorage, 'catalogo3d_admin', null);
         switchTab('catalogo');
         updateAdminUI();
@@ -550,6 +581,7 @@
         const pin = prompt('Digite o PIN');
         if (pin === ADMIN_PIN) {
           state.isAdmin = true;
+          state.pdvExpanded = false;
           writeStorage(sessionStorage, 'catalogo3d_admin', 'true');
           updateAdminUI();
           renderAdminProductsTable();
@@ -560,8 +592,38 @@
       }
     }
 
+    function expandFloatingPDV() {
+      if (!state.isAdmin) return;
+      state.pdvExpanded = true;
+      updateFloatingPDVVisibility();
+    }
+
+    function minimizeFloatingPDV() {
+      state.pdvExpanded = false;
+      updateFloatingPDVVisibility();
+    }
+
+    function updateFloatingPDVVisibility() {
+      const btn = document.getElementById('floating-cart-btn');
+      const panel = document.getElementById('pdv-floating-panel');
+
+      if (!state.isAdmin) {
+        btn.classList.add('hidden');
+        panel.classList.add('hidden');
+        return;
+      }
+
+      if (state.pdvExpanded) {
+        panel.classList.remove('hidden');
+        btn.classList.add('hidden');
+      } else {
+        panel.classList.add('hidden');
+        btn.classList.remove('hidden');
+      }
+    }
+
     function updateAdminUI() {
-      const adminEls = document.querySelectorAll('.admin-only');
+      const adminEls = document.querySelectorAll('.admin-only:not(#floating-cart-btn):not(#pdv-floating-panel)');
       adminEls.forEach(el => {
         if (state.isAdmin) el.classList.remove('hidden');
         else el.classList.add('hidden');
@@ -580,6 +642,8 @@
         text.textContent = 'Modo Feira (PDV)';
         btn.classList.remove('border-emerald-300', 'bg-emerald-50', 'text-emerald-800');
       }
+
+      updateFloatingPDVVisibility();
       renderCatalog();
     }
 
@@ -793,10 +857,19 @@
       renderCart();
     }
 
+    function updateCartBadges() {
+      const totalQtd = state.cart.reduce((sum, item) => sum + (parseInt(item.qtd, 10) || 0), 0);
+      const floatBadge = document.getElementById('floating-cart-badge');
+      const panelBadge = document.getElementById('panel-cart-badge');
+      if (floatBadge) floatBadge.textContent = totalQtd;
+      if (panelBadge) panelBadge.textContent = `${totalQtd} ${totalQtd === 1 ? 'item' : 'itens'}`;
+    }
+
     function renderCart() {
+      updateCartBadges();
       const container = document.getElementById('cart-items-container');
       if (state.cart.length === 0) {
-        container.innerHTML = `<p class="text-center text-xs text-slate-400 py-8">Clique em "+ Vender" nos produtos para montar o pedido.</p>`;
+        container.innerHTML = `<p class="text-center text-xs text-slate-400 py-6">Clique em "+ Vender" nos produtos para montar o pedido.</p>`;
         updateCartTotals();
         return;
       }
@@ -862,6 +935,7 @@
       if (res) {
         alert(`Venda ${res.id_venda} registrada com sucesso na planilha!`);
         clearCart();
+        minimizeFloatingPDV();
         syncFromGoogleSheet();
       }
     }
@@ -914,11 +988,12 @@
     }
 
     async function quickAddInlineCategory(kind) {
-      const input = document.getElementById(kind === 'tipo' ? 'inline-new-tipo' : 'inline-new-tema');
+      const isTipo = kind === 'tipo';
+      const input = document.getElementById(isTipo ? 'inline-new-tipo' : 'inline-new-tema');
       const val = input.value.trim();
       if (!val) return;
 
-      if (kind === 'tipo') {
+      if (isTipo) {
         if (!state.tipos.includes(val)) state.tipos.push(val);
         refreshProductCategorySelects(val, null);
       } else {
@@ -938,6 +1013,7 @@
       if (res) {
         if (Array.isArray(res.tipos) && res.tipos.length) state.tipos = res.tipos;
         if (Array.isArray(res.temas) && res.temas.length) state.temas = res.temas;
+        refreshProductCategorySelects(isTipo ? val : null, !isTipo ? val : null);
         renderFilters();
       }
     }
