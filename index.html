@@ -913,7 +913,7 @@
       if (currentTema && state.temas.includes(currentTema)) temaSel.value = currentTema;
     }
 
-    function quickAddInlineCategory(kind) {
+    async function quickAddInlineCategory(kind) {
       const input = document.getElementById(kind === 'tipo' ? 'inline-new-tipo' : 'inline-new-tema');
       const val = input.value.trim();
       if (!val) return;
@@ -928,6 +928,18 @@
 
       input.value = '';
       renderFilters();
+
+      const res = await postToSheet({
+        action: 'save_categories',
+        tipos: state.tipos,
+        temas: state.temas
+      });
+
+      if (res) {
+        if (Array.isArray(res.tipos) && res.tipos.length) state.tipos = res.tipos;
+        if (Array.isArray(res.temas) && res.temas.length) state.temas = res.temas;
+        renderFilters();
+      }
     }
 
     function openProductFormModal(id = null) {
