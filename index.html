@@ -83,7 +83,7 @@
                 type="text"
                 id="search-input"
                 oninput="renderCatalog()"
-                placeholder="Buscar por nome, universo, material ou descrição..."
+                placeholder="Buscar por descrição, universo, material ou código..."
                 class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"
               />
             </div>
@@ -244,7 +244,7 @@
           <table class="w-full text-left border-collapse text-xs">
             <thead>
               <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase">
-                <th class="py-3 px-4">ID / Produto</th>
+                <th class="py-3 px-4">Código (nome) / Descrição</th>
                 <th class="py-3 px-4">Tipo / Tema</th>
                 <th class="py-3 px-4">Material</th>
                 <th class="py-3 px-4">Preço</th>
@@ -260,7 +260,6 @@
 
   </main>
 
-  <!-- MODAL: ADICIONAR / EDITAR PRODUTO (COM CRIAÇÃO RÁPIDA DE TIPO E TEMA) -->
   <div id="modal-product-form" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden">
       <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
@@ -271,30 +270,28 @@
         <input type="hidden" id="prod-id" />
 
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Nome do Produto *</label>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nome do Produto * <span class="font-normal text-slate-400">(salvo na coluna descricao)</span></label>
           <input type="text" id="prod-nome" required placeholder="Ex: Chaveiro Chapéu de Palha Luffy" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <!-- Tipo + Criação Rápida -->
           <div class="space-y-1.5">
             <label class="block text-xs font-bold text-slate-700">Tipo *</label>
             <select id="prod-tipo" required class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm bg-white"></select>
             <div class="flex gap-1.5 pt-1">
               <input type="text" id="inline-new-tipo" placeholder="Novo tipo..." class="flex-1 px-2.5 py-1.5 border border-slate-200 bg-slate-50 rounded-lg text-xs" />
-              <button type="button" onclick="quickAddInlineCategory('tipo')" class="px-2.5 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-lg text-xs font-bold" title="Adicionar novo tipo na lista">
+              <button type="button" onclick="quickAddInlineCategory('tipo')" class="px-2.5 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-lg text-xs font-bold">
                 + Tipo
               </button>
             </div>
           </div>
 
-          <!-- Tema + Criação Rápida -->
           <div class="space-y-1.5">
             <label class="block text-xs font-bold text-slate-700">Tema / Universo *</label>
             <select id="prod-tema" required class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm bg-white"></select>
             <div class="flex gap-1.5 pt-1">
               <input type="text" id="inline-new-tema" placeholder="Novo tema/universo..." class="flex-1 px-2.5 py-1.5 border border-slate-200 bg-slate-50 rounded-lg text-xs" />
-              <button type="button" onclick="quickAddInlineCategory('tema')" class="px-2.5 py-1.5 bg-violet-50 hover:bg-violet-100 text-violet-700 rounded-lg text-xs font-bold" title="Adicionar novo tema na lista">
+              <button type="button" onclick="quickAddInlineCategory('tema')" class="px-2.5 py-1.5 bg-violet-50 hover:bg-violet-100 text-violet-700 rounded-lg text-xs font-bold">
                 + Tema
               </button>
             </div>
@@ -329,11 +326,6 @@
           <input type="url" id="prod-link-modelo" placeholder="https://..." class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm" />
         </div>
 
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Descrição Detalhada</label>
-          <textarea id="prod-descricao" rows="3" placeholder="Dimensões aproximadas, acabamento, cores disponíveis..." class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm"></textarea>
-        </div>
-
         <div class="pt-3 border-t border-slate-200 flex justify-end gap-2">
           <button type="button" onclick="closeModal('modal-product-form')" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-600">Cancelar</button>
           <button type="submit" id="btn-save-product" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm">
@@ -344,7 +336,6 @@
     </div>
   </div>
 
-  <!-- MODAL: EDITAR LISTAS DE TIPO E TEMA/UNIVERSO -->
   <div id="modal-categories" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden">
       <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
@@ -379,7 +370,6 @@
     </div>
   </div>
 
-  <!-- MODAL: CONFIGURAÇÃO GOOGLE SHEETS -->
   <div id="modal-config" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
       <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
@@ -425,6 +415,18 @@
         if (value === null) store.removeItem(key);
         else store.setItem(key, value);
       } catch (e) {}
+    }
+
+    function parseNumberBR(val) {
+      if (typeof val === 'number') return isNaN(val) ? 0 : val;
+      if (val === undefined || val === null || val === '') return 0;
+      const cleaned = String(val)
+        .replace(/R\$/gi, '')
+        .replace(/\s+/g, '')
+        .replace(/\.(?=\d{3}(?:,|$))/g, '')
+        .replace(',', '.');
+      const num = parseFloat(cleaned);
+      return isNaN(num) ? 0 : num;
     }
 
     let state = {
@@ -478,13 +480,13 @@
           state.produtos = data.produtos || [];
           if (Array.isArray(data.tipos) && data.tipos.length) state.tipos = data.tipos;
           if (Array.isArray(data.temas) && data.temas.length) state.temas = data.temas;
-          state.vendas = data.vendas || [];
+          state.vendas = Array.isArray(data.vendas) ? data.vendas : [];
 
           renderFilters();
           renderCatalog();
           renderAdminProductsTable();
           renderSalesTable();
-          setSyncStatus('connected', `Conectado ao Google Sheets (${state.produtos.length} produtos)`);
+          setSyncStatus('connected', `Conectado ao Google Sheets (${state.produtos.length} produtos | ${state.vendas.length} vendas)`);
         } else {
           throw new Error(data.message || 'Erro retornado pelo Apps Script');
         }
@@ -596,6 +598,11 @@
         activeBtn.classList.add('bg-white', 'text-indigo-600', 'shadow-sm');
         activeBtn.classList.remove('text-slate-600');
       }
+      if (tabName === 'vendas') {
+        renderSalesTable();
+      } else if (tabName === 'estoque') {
+        renderAdminProductsTable();
+      }
     }
 
     function renderFilters() {
@@ -642,6 +649,10 @@
       renderCatalog();
     }
 
+    function getProductTitle(p) {
+      return String(p.descricao || p.nome || p.id || 'Produto 3D').trim();
+    }
+
     function renderCatalog() {
       const query = document.getElementById('search-input').value.toLowerCase().trim();
       const onlyAvailable = document.getElementById('filter-available').checked;
@@ -651,7 +662,7 @@
         if (state.selectedTipo !== 'Todos' && p.tipo !== state.selectedTipo) return false;
         if (state.selectedTema !== 'Todos' && p.tema !== state.selectedTema) return false;
         if (query) {
-          const hay = `${p.nome} ${p.tipo} ${p.tema} ${p.material} ${p.descricao}`.toLowerCase();
+          const hay = `${p.descricao || ''} ${p.nome || ''} ${p.id || ''} ${p.tipo || ''} ${p.tema || ''} ${p.material || ''}`.toLowerCase();
           if (!hay.includes(query)) return false;
         }
         return true;
@@ -672,14 +683,15 @@
       }
 
       grid.innerHTML = filtered.map(p => {
-        const precoNum = Number(p.preco) || 0;
+        const tituloCard = getProductTitle(p);
+        const precoNum = parseNumberBR(p.preco);
         const imgUrl = p.imagem_url || 'https://placehold.co/600x450/e2e8f0/64748b?text=Impressao+3D';
-        const whatsMsg = encodeURIComponent(`Olá! Vi o item "${p.nome}" (R$ ${precoNum.toFixed(2)}) no Catálogo 3D e gostaria de encomendar.`);
+        const whatsMsg = encodeURIComponent(`Olá! Vi o item "${tituloCard}" (R$ ${precoNum.toFixed(2)}) no Catálogo 3D e gostaria de encomendar.`);
 
         return `
           <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col card-hover">
             <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden cursor-pointer group" onclick="openDetailsModal('${p.id}')">
-              <img src="${imgUrl}" alt="${p.descricao}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+              <img src="${imgUrl}" alt="${tituloCard}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
               <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
                 <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-indigo-600/90 text-white backdrop-blur-sm">${p.tipo}</span>
                 <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-violet-600/90 text-white backdrop-blur-sm">${p.tema}</span>
@@ -688,13 +700,10 @@
             </div>
 
             <div class="p-4 flex-1 flex flex-col">
-              <div class="flex items-start justify-between gap-2">
-                <h3 onclick="openDetailsModal('${p.id}')" class="font-bold text-sm text-slate-900 hover:text-indigo-600 cursor-pointer line-clamp-2 leading-snug">
-                  ${p.nome}
-                </h3>
-              </div>
-              <p class="text-[11px] text-slate-400 font-medium mt-1">Material: ${p.material || 'PLA'}</p>
-              <p class="text-xs text-slate-500 mt-2 line-clamp-2 flex-1">${p.descricao || 'Peça impressa em 3D com acabamento de alta precisão.'}</p>
+              <h3 onclick="openDetailsModal('${p.id}')" class="font-bold text-sm text-slate-900 hover:text-indigo-600 cursor-pointer leading-snug flex-1">
+                ${tituloCard}
+              </h3>
+              <p class="text-[11px] text-slate-400 font-medium mt-2">Material: ${p.material || 'PLA'}</p>
 
               <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
                 <div>
@@ -721,13 +730,14 @@
     function openDetailsModal(id) {
       const p = state.produtos.find(item => String(item.id) === String(id));
       if (!p) return;
-      const precoNum = Number(p.preco) || 0;
+      const tituloCard = getProductTitle(p);
+      const precoNum = parseNumberBR(p.preco);
       const imgUrl = p.imagem_url || 'https://placehold.co/600x450/e2e8f0/64748b?text=Impressao+3D';
-      const whatsMsg = encodeURIComponent(`Olá! Tenho interesse no produto "${p.nome}" (R$ ${precoNum.toFixed(2)}) do Catálogo 3D.`);
+      const whatsMsg = encodeURIComponent(`Olá! Tenho interesse no produto "${tituloCard}" (R$ ${precoNum.toFixed(2)}) do Catálogo 3D.`);
 
       document.getElementById('modal-details-content').innerHTML = `
         <div class="relative aspect-video bg-slate-100">
-          <img src="${imgUrl}" alt="${p.nome}" class="w-full h-full object-cover" />
+          <img src="${imgUrl}" alt="${tituloCard}" class="w-full h-full object-cover" />
           <button onclick="closeModal('modal-details')" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-slate-900/70 text-white flex items-center justify-center hover:bg-slate-900">
             <i class="fa-solid fa-xmark"></i>
           </button>
@@ -738,8 +748,7 @@
             <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-violet-50 text-violet-700">${p.tema}</span>
             <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600">Material: ${p.material || 'PLA'}</span>
           </div>
-          <h3 class="text-xl font-extrabold text-slate-900">${p.nome}</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">${p.descricao || 'Sem descrição adicional.'}</p>
+          <h3 class="text-xl font-extrabold text-slate-900">${tituloCard}</h3>
           ${p.link_modelo ? `<a href="${p.link_modelo}" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 hover:underline"><i class="fa-solid fa-cube"></i> Ver referência do modelo 3D</a>` : ''}
           <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
             <div>
@@ -758,11 +767,13 @@
     function addToCart(id) {
       const prod = state.produtos.find(p => String(p.id) === String(id));
       if (!prod) return;
+      const tituloCard = getProductTitle(prod);
+      const precoNum = parseNumberBR(prod.preco);
       const existing = state.cart.find(c => String(c.id) === String(id));
       if (existing) {
         existing.qtd += 1;
       } else {
-        state.cart.push({ id: prod.id, nome: prod.nome, preco: Number(prod.preco) || 0, qtd: 1 });
+        state.cart.push({ id: prod.id, nome: prod.nome || prod.id, descricao: tituloCard, preco: precoNum, qtd: 1 });
       }
       renderCart();
     }
@@ -793,7 +804,7 @@
       container.innerHTML = state.cart.map(item => `
         <div class="py-2.5 flex items-center justify-between gap-2">
           <div class="flex-1 min-w-0">
-            <p class="text-xs font-bold text-slate-800 truncate">${item.nome}</p>
+            <p class="text-xs font-bold text-slate-800 truncate">${item.descricao || item.nome}</p>
             <p class="text-[11px] text-slate-500">R$ ${item.preco.toFixed(2)} un.</p>
           </div>
           <div class="flex items-center gap-1.5">
@@ -810,7 +821,7 @@
 
     function updateCartTotals() {
       const subtotal = state.cart.reduce((sum, i) => sum + (i.preco * i.qtd), 0);
-      const discount = parseFloat(document.getElementById('cart-discount').value) || 0;
+      const discount = parseNumberBR(document.getElementById('cart-discount').value);
       const total = Math.max(0, subtotal - discount);
 
       document.getElementById('cart-subtotal').textContent = `R$ ${subtotal.toFixed(2).replace('.', ',')}`;
@@ -824,7 +835,7 @@
       }
 
       const subtotal = state.cart.reduce((sum, i) => sum + (i.preco * i.qtd), 0);
-      const desconto = parseFloat(document.getElementById('cart-discount').value) || 0;
+      const desconto = parseNumberBR(document.getElementById('cart-discount').value);
       const total = Math.max(0, subtotal - desconto);
       const pagamento = document.getElementById('cart-payment').value;
       const observacoes = document.getElementById('cart-obs').value.trim();
@@ -857,33 +868,36 @@
 
     function renderAdminProductsTable() {
       const tbody = document.getElementById('admin-products-table');
-      tbody.innerHTML = state.produtos.map(p => `
-        <tr class="hover:bg-slate-50">
-          <td class="py-3 px-4">
-            <span class="text-[10px] font-mono text-slate-400 block">${p.id || ''}</span>
-            <span class="font-bold text-slate-900">${p.nome}</span>
-          </td>
-          <td class="py-3 px-4">
-            <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 font-semibold">${p.tipo}</span>
-            <span class="px-2 py-0.5 rounded bg-violet-50 text-violet-700 font-semibold ml-1">${p.tema}</span>
-          </td>
-          <td class="py-3 px-4 text-slate-600">${p.material || '-'}</td>
-          <td class="py-3 px-4 font-bold text-slate-900">R$ ${(Number(p.preco) || 0).toFixed(2)}</td>
-          <td class="py-3 px-4">
-            ${p.disponivel
-              ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold">Disponível</span>'
-              : '<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-bold">Indisponível</span>'}
-          </td>
-          <td class="py-3 px-4 text-right space-x-2">
-            <button onclick="openProductFormModal('${p.id}')" class="text-indigo-600 hover:text-indigo-800 font-bold" title="Editar">
-              <i class="fa-solid fa-pen-to-square"></i>
-            </button>
-            <button onclick="deleteProduct('${p.id}', '${p.nome}')" class="text-rose-600 hover:text-rose-800 font-bold" title="Excluir">
-              <i class="fa-solid fa-trash"></i>
-            </button>
-          </td>
-        </tr>
-      `).join('');
+      tbody.innerHTML = state.produtos.map(p => {
+        const tituloCard = getProductTitle(p);
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-4">
+              <span class="text-[10px] font-mono text-slate-400 block">${p.nome || p.id || ''}</span>
+              <span class="font-bold text-slate-900">${tituloCard}</span>
+            </td>
+            <td class="py-3 px-4">
+              <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 font-semibold">${p.tipo}</span>
+              <span class="px-2 py-0.5 rounded bg-violet-50 text-violet-700 font-semibold ml-1">${p.tema}</span>
+            </td>
+            <td class="py-3 px-4 text-slate-600">${p.material || '-'}</td>
+            <td class="py-3 px-4 font-bold text-slate-900">R$ ${parseNumberBR(p.preco).toFixed(2)}</td>
+            <td class="py-3 px-4">
+              ${p.disponivel
+                ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold">Disponível</span>'
+                : '<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-bold">Indisponível</span>'}
+            </td>
+            <td class="py-3 px-4 text-right space-x-2">
+              <button onclick="openProductFormModal('${p.id}')" class="text-indigo-600 hover:text-indigo-800 font-bold" title="Editar">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </button>
+              <button onclick="deleteProduct('${p.id}', '${tituloCard.replace(/'/g, "\\'")}')" class="text-rose-600 hover:text-rose-800 font-bold" title="Excluir">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
     }
 
     function refreshProductCategorySelects(selectedTipo = null, selectedTema = null) {
@@ -925,15 +939,14 @@
         refreshProductCategorySelects(p.tipo, p.tema);
         document.getElementById('modal-product-title').textContent = 'Editar Produto';
         document.getElementById('prod-id').value = p.id;
-        document.getElementById('prod-nome').value = p.nome;
+        document.getElementById('prod-nome').value = getProductTitle(p);
         document.getElementById('prod-tipo').value = p.tipo;
         document.getElementById('prod-tema').value = p.tema;
         document.getElementById('prod-material').value = p.material || 'PLA';
-        document.getElementById('prod-preco').value = p.preco;
+        document.getElementById('prod-preco').value = parseNumberBR(p.preco);
         document.getElementById('prod-disponivel').value = String(p.disponivel);
         document.getElementById('prod-imagem').value = p.imagem_url || '';
         document.getElementById('prod-link-modelo').value = p.link_modelo || '';
-        document.getElementById('prod-descricao').value = p.descricao || '';
       } else {
         refreshProductCategorySelects();
         document.getElementById('modal-product-title').textContent = 'Novo Produto 3D';
@@ -951,23 +964,23 @@
       const tipoEscolhido = inlineTipo || document.getElementById('prod-tipo').value;
       const temaEscolhido = inlineTema || document.getElementById('prod-tema').value;
 
-      const nomeDigitado = document.getElementById('prod-nome').value.trim();
-      const descricaoDigitada = document.getElementById('prod-descricao').value.trim();
-
       if (inlineTipo && !state.tipos.includes(inlineTipo)) state.tipos.push(inlineTipo);
       if (inlineTema && !state.temas.includes(inlineTema)) state.temas.push(inlineTema);
 
+      const nomeDigitado = document.getElementById('prod-nome').value.trim();
+      const idExistente = document.getElementById('prod-id').value || null;
+
       const product = {
-        id: document.getElementById('prod-id').value || null,
-        nome: document.getElementById('prod-nome').value.trim(),
+        id: idExistente,
+        nome: idExistente || ('PROD-' + new Date().getTime()),
+        descricao: nomeDigitado,
         tipo: tipoEscolhido,
         tema: temaEscolhido,
         material: document.getElementById('prod-material').value.trim(),
-        preco: parseFloat(document.getElementById('prod-preco').value) || 0,
+        preco: parseNumberBR(document.getElementById('prod-preco').value),
         disponivel: document.getElementById('prod-disponivel').value === 'true',
         imagem_url: document.getElementById('prod-imagem').value.trim(),
-        link_modelo: document.getElementById('prod-link-modelo').value.trim(),
-        descricao: descricaoDigitada || nomeDigitado
+        link_modelo: document.getElementById('prod-link-modelo').value.trim()
       };
 
       const btn = document.getElementById('btn-save-product');
@@ -1046,28 +1059,49 @@
 
     function renderSalesTable() {
       const tbody = document.getElementById('sales-table-body');
+      const vendasList = Array.isArray(state.vendas) ? state.vendas : [];
+
+      if (vendasList.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="py-8 px-4 text-center text-xs text-slate-400">
+              Nenhuma venda encontrada na aba "vendas".
+            </td>
+          </tr>
+        `;
+        document.getElementById('stat-total-revenue').textContent = 'R$ 0,00';
+        document.getElementById('stat-total-sales').textContent = '0';
+        document.getElementById('stat-avg-ticket').textContent = 'R$ 0,00';
+        return;
+      }
+
       let totalRev = 0;
 
-      tbody.innerHTML = state.vendas.map(v => {
-        const val = parseFloat(v.total_final) || 0;
+      tbody.innerHTML = vendasList.map(v => {
+        const val = parseNumberBR(v.total_final);
+        const desc = parseNumberBR(v.desconto);
         totalRev += val;
+        const dataExibicao = v.data_hora || [v.data, v.hora].filter(Boolean).join(' ') || '-';
+        const itensExibicao = v.itens_resumo || '-';
+        const pgtoExibicao = v.forma_pagamento || '-';
+
         return `
           <tr class="hover:bg-slate-50">
             <td class="py-3 px-4">
               <span class="font-bold text-slate-800 block">${v.id_venda || '-'}</span>
-              <span class="text-[11px] text-slate-400">${v.data_hora || ''}</span>
+              <span class="text-[11px] text-slate-400">${dataExibicao}</span>
             </td>
-            <td class="py-3 px-4 text-slate-700 max-w-xs">${v.itens_resumo || '-'}</td>
-            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-slate-100 font-semibold">${v.forma_pagamento || '-'}</span></td>
-            <td class="py-3 px-4 text-slate-500">R$ ${(parseFloat(v.desconto) || 0).toFixed(2)}</td>
-            <td class="py-3 px-4 text-right font-extrabold text-emerald-600">R$ ${val.toFixed(2)}</td>
+            <td class="py-3 px-4 text-slate-700 max-w-xs">${itensExibicao}</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-slate-100 font-semibold">${pgtoExibicao}</span></td>
+            <td class="py-3 px-4 text-slate-500">R$ ${desc.toFixed(2).replace('.', ',')}</td>
+            <td class="py-3 px-4 text-right font-extrabold text-emerald-600">R$ ${val.toFixed(2).replace('.', ',')}</td>
           </tr>
         `;
       }).join('');
 
       document.getElementById('stat-total-revenue').textContent = `R$ ${totalRev.toFixed(2).replace('.', ',')}`;
-      document.getElementById('stat-total-sales').textContent = state.vendas.length;
-      const avg = state.vendas.length ? (totalRev / state.vendas.length) : 0;
+      document.getElementById('stat-total-sales').textContent = vendasList.length;
+      const avg = vendasList.length ? (totalRev / vendasList.length) : 0;
       document.getElementById('stat-avg-ticket').textContent = `R$ ${avg.toFixed(2).replace('.', ',')}`;
     }
 
