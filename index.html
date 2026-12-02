@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Catálogo 3D & PDV Feira | Daniel Vitoriano</title>
+  <title>Cascavel 3D Maker</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
@@ -31,18 +31,24 @@
   </div>
 
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-md shadow-indigo-200">
-          <i class="fa-solid fa-cubes text-lg"></i>
-        </div>
-        <div>
-          <h1 class="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 leading-none">
-            Catálogo <span class="text-indigo-600">3D</span>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+      <a href="#view-catalogo" onclick="switchTab('catalogo')" class="flex items-center gap-2.5 min-w-0 shrink-0">
+        <img
+          src="logo.png"
+          alt="Logo Cascavel 3D Maker"
+          class="w-10 h-10 rounded-xl object-cover"
+        />
+      </a>
+        <div class="min-w-0">
+          <h1 class="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 leading-none truncate">
+            Cascavel <span class="text-indigo-600">3D Maker</span>
           </h1>
-          <p class="text-[11px] text-slate-500 font-medium mt-0.5">Impressões 3D Personalizadas</p>
+          <p class="text-[11px] text-slate-500 font-medium mt-0.5 truncate">Impressões 3D Personalizadas</p>
         </div>
       </div>
+
+
 
       <nav class="hidden md:flex items-center bg-slate-100 p-1 rounded-xl">
         <button onclick="switchTab('catalogo')" id="tab-btn-catalogo" class="tab-btn px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-indigo-600 shadow-sm transition">
@@ -56,7 +62,18 @@
         </button>
       </nav>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 shrink-0">
+        <a
+          href="https://ig.me/m/cascavel3dmaker"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-pink-600 via-rose-500 to-amber-500 hover:opacity-95 text-white shadow-sm flex items-center gap-1.5 transition"
+          title="Abrir Instagram @cascavel3dmaker"
+        >
+          <i class="fa-brands fa-instagram text-sm"></i>
+          <span class="hidden sm:inline">Instagram</span>
+        </a>
+
         <button id="btn-toggle-admin" onclick="toggleAdminMode()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 flex items-center gap-2 transition">
           <i id="admin-lock-icon" class="fa-solid fa-lock text-slate-500"></i>
           <span id="admin-btn-text">Modo Feira (PDV)</span>
@@ -92,58 +109,59 @@
           </label>
         </div>
 
-      <div>
-        <div class="flex items-center justify-between mb-1.5">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-            <i class="fa-solid fa-shapes mr-1 text-indigo-500"></i> Filtrar por Tipo de Peça
-          </span>
-          <button onclick="resetFilters()" class="text-[11px] text-indigo-600 hover:underline font-medium">Limpar filtros</button>
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              <i class="fa-solid fa-shapes mr-1 text-indigo-500"></i> Filtrar por Tipo de Peça
+            </span>
+            <button onclick="resetFilters()" class="text-[11px] text-indigo-600 hover:underline font-medium">Limpar filtros</button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <div id="filter-tipos-fixed" class="shrink-0"></div>
+            <button
+              type="button"
+              onclick="scrollFilterTrack('tipos', -1)"
+              class="w-7 h-7 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0 transition"
+              title="Passar tipos para a esquerda"
+            >
+              <i class="fa-solid fa-chevron-left text-[10px]"></i>
+            </button>
+            <div id="filter-tipos-container" class="flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth py-0.5 flex-1 min-w-0"></div>
+            <button
+              type="button"
+              onclick="scrollFilterTrack('tipos', 1)"
+              class="w-7 h-7 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0 transition"
+              title="Passar tipos para a direita"
+            >
+              <i class="fa-solid fa-chevron-right text-[10px]"></i>
+            </button>
+          </div>
         </div>
-        <div class="flex items-center gap-1.5">
-          <div id="filter-tipos-fixed" class="shrink-0"></div>
-          <button
-            type="button"
-            onclick="scrollFilterTrack('tipos', -1)"
-            class="w-7 h-7 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0 transition"
-            title="Passar tipos para a esquerda"
-          >
-            <i class="fa-solid fa-chevron-left text-[10px]"></i>
-          </button>
-          <div id="filter-tipos-container" class="flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth py-0.5 flex-1 min-w-0"></div>
-          <button
-            type="button"
-            onclick="scrollFilterTrack('tipos', 1)"
-            class="w-7 h-7 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0 transition"
-            title="Passar tipos para a direita"
-          >
-            <i class="fa-solid fa-chevron-right text-[10px]"></i>
-          </button>
-        </div>
-      </div>
 
-      <div>
-        <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-          <i class="fa-solid fa-sparkles mr-1 text-violet-500"></i> Filtrar por Tema / Universo
-        </span>
-        <div class="flex items-center gap-1.5">
-          <div id="filter-temas-fixed" class="shrink-0"></div>
-          <button
-            type="button"
-            onclick="scrollFilterTrack('temas', -1)"
-            class="w-7 h-7 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0 transition"
-            title="Passar temas para a esquerda"
-          >
-            <i class="fa-solid fa-chevron-left text-[10px]"></i>
-          </button>
-          <div id="filter-temas-container" class="flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth py-0.5 flex-1 min-w-0"></div>
-          <button
-            type="button"
-            onclick="scrollFilterTrack('temas', 1)"
-            class="w-7 h-7 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0 transition"
-            title="Passar temas para a direita"
-          >
-            <i class="fa-solid fa-chevron-right text-[10px]"></i>
-          </button>
+        <div>
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+            <i class="fa-solid fa-sparkles mr-1 text-violet-500"></i> Filtrar por Tema / Universo
+          </span>
+          <div class="flex items-center gap-1.5">
+            <div id="filter-temas-fixed" class="shrink-0"></div>
+            <button
+              type="button"
+              onclick="scrollFilterTrack('temas', -1)"
+              class="w-7 h-7 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0 transition"
+              title="Passar temas para a esquerda"
+            >
+              <i class="fa-solid fa-chevron-left text-[10px]"></i>
+            </button>
+            <div id="filter-temas-container" class="flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth py-0.5 flex-1 min-w-0"></div>
+            <button
+              type="button"
+              onclick="scrollFilterTrack('temas', 1)"
+              class="w-7 h-7 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0 transition"
+              title="Passar temas para a direita"
+            >
+              <i class="fa-solid fa-chevron-right text-[10px]"></i>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -173,40 +191,38 @@
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="font-bold text-base text-slate-900">Histórico da Aba "vendas"</h2>
-            <p class="text-xs text-slate-500">Registros sincronizados com o Google Drive</p>
+            <h2 class="font-bold text-base text-slate-900">Histórico por Mês e Dia</h2>
+            <p class="text-xs text-slate-500">Expanda ou feche cada mês e dia para conferir itens, quantidades e valores</p>
           </div>
-          <button onclick="exportSalesCSV()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-2">
-            <i class="fa-solid fa-file-csv"></i> Baixar CSV Backup
-          </button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="setAllSalesGroupsExpanded(true)" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold flex items-center gap-1.5">
+              <i class="fa-solid fa-angles-down"></i> Expandir tudo
+            </button>
+            <button onclick="setAllSalesGroupsExpanded(false)" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold flex items-center gap-1.5">
+              <i class="fa-solid fa-angles-up"></i> Fechar tudo
+            </button>
+            <button onclick="exportSalesCSV()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-2">
+              <i class="fa-solid fa-file-csv"></i> Baixar CSV Backup
+            </button>
+          </div>
         </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase">
-                <th class="py-3 px-4">ID / Data & Hora</th>
-                <th class="py-3 px-4">Itens Vendidos</th>
-                <th class="py-3 px-4">Pagamento</th>
-                <th class="py-3 px-4">Desconto</th>
-                <th class="py-3 px-4 text-right">Total</th>
-              </tr>
-            </thead>
-            <tbody id="sales-table-body" class="divide-y divide-slate-100"></tbody>
-          </table>
-        </div>
+
+        <div id="sales-history-tree" class="p-4 sm:p-6 space-y-4"></div>
+      </div>
+
       </div>
     </section>
 
     <section id="view-estoque" class="hidden space-y-6">
       <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 class="font-bold text-lg text-slate-900">Gerenciamento do Catálogo & Planilha</h2>
+          <h2 class="font-bold text-lg text-slate-900">Gerenciamento do Catálogo</h2>
           <p class="text-xs text-slate-500">Adicione, edite ou exclua itens diretamente na aba <code class="bg-slate-100 px-1.5 py-0.5 rounded text-indigo-600">produtos</code> do Google Drive.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
-          <button onclick="openConfigModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold flex items-center gap-2">
+          <!-- <button onclick="openConfigModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold flex items-center gap-2">
             <i class="fa-brands fa-google-drive text-emerald-600"></i> URL da Planilha
-          </button>
+          </button> -->
           <button onclick="openCategoriesModal()" class="px-4 py-2.5 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center gap-2">
             <i class="fa-solid fa-tags"></i> Editar Tipos & Temas
           </button>
@@ -467,7 +483,7 @@
   <script>
     const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbzlVlnYUjIKyPGlgIzjNKHbZ-fedKQY5KecMHeK7IuMpJuIOLiX3pLnG-iqp3Fqcg5btw/exec";
     const ADMIN_PIN = "1234";
-    const WHATSAPP_NUMBER = "558594186677";
+    const INSTAGRAM_DM_URL = "https://ig.me/m/cascavel3dmaker";
 
     function readStorage(store, key, fallback = null) {
       try {
@@ -730,7 +746,7 @@
         <button onclick="selectFilter('tema', 'Todos')"
           class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${
             state.selectedTema === 'Todos'
-              ? 'bg-violet-600 text-white shadow-sm'
+              ? 'bg-indigo-600 text-white shadow-sm'
               : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
           }">
           Todos
@@ -752,7 +768,7 @@
         <button onclick="selectFilter('tema', '${tema}')"
           class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${
             state.selectedTema === tema
-              ? 'bg-violet-600 text-white shadow-sm'
+              ? 'bg-indigo-600 text-white shadow-sm'
               : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
           }">
           ${tema}
@@ -820,7 +836,6 @@
         const tituloCard = getProductTitle(p);
         const precoNum = parseNumberBR(p.preco);
         const imgUrl = p.imagem_url || 'https://placehold.co/600x450/e2e8f0/64748b?text=Impressao+3D';
-        const whatsMsg = encodeURIComponent(`Olá! Vi o item "${tituloCard}" (R$ ${precoNum.toFixed(2)}) no Catálogo 3D e gostaria de encomendar.`);
 
         return `
           <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col card-hover">
@@ -828,7 +843,8 @@
               <img src="${imgUrl}" alt="${tituloCard}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
               <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
                 <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-indigo-600/90 text-white backdrop-blur-sm">${p.tipo}</span>
-                <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-violet-600/90 text-white backdrop-blur-sm">${p.tema}</span>
+                <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-indigo-600/90 text-white backdrop-blur-sm">${p.tema}</span>
+                <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-indigo-600/90 text-white backdrop-blur-sm">${p.material}</span>
               </div>
               ${!p.disponivel ? `<span class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-rose-600 text-white">Sob Encomenda</span>` : ''}
             </div>
@@ -837,8 +853,6 @@
               <h3 onclick="openDetailsModal('${p.id}')" class="font-bold text-sm text-slate-900 hover:text-indigo-600 cursor-pointer leading-snug flex-1">
                 ${tituloCard}
               </h3>
-              <p class="text-[11px] text-slate-400 font-medium mt-2">${p.tipo || ''} ${p.tema || ''} ${p.material || ''}</p>
-              
 
               <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
                 <div>
@@ -851,8 +865,8 @@
                     <i class="fa-solid fa-cart-plus"></i> Vender
                   </button>
                 ` : `
-                  <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${whatsMsg}" target="_blank" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold flex items-center gap-1.5 transition">
-                    <i class="fa-brands fa-whatsapp text-sm"></i> Pedir
+                  <a href="${INSTAGRAM_DM_URL}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-pink-600 via-rose-500 to-amber-500 hover:opacity-95 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+                    <i class="fa-brands fa-instagram text-sm"></i> Faça seu pedido
                   </a>
                 `}
               </div>
@@ -868,7 +882,6 @@
       const tituloCard = getProductTitle(p);
       const precoNum = parseNumberBR(p.preco);
       const imgUrl = p.imagem_url || 'https://placehold.co/600x450/e2e8f0/64748b?text=Impressao+3D';
-      const whatsMsg = encodeURIComponent(`Olá! Tenho interesse no produto "${tituloCard}" (R$ ${precoNum.toFixed(2)}) do Catálogo 3D.`);
 
       document.getElementById('modal-details-content').innerHTML = `
         <div class="relative aspect-video bg-slate-100">
@@ -885,13 +898,13 @@
           </div>
           <h3 class="text-xl font-extrabold text-slate-900">${tituloCard}</h3>
           ${p.link_modelo ? `<a href="${p.link_modelo}" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 hover:underline"><i class="fa-solid fa-cube"></i> Ver referência do modelo 3D</a>` : ''}
-          <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+          <div class="pt-4 border-t border-slate-200 flex items-center justify-between gap-2">
             <div>
               <span class="text-xs text-slate-400 block">Preço unitário</span>
               <span class="text-2xl font-extrabold text-slate-900">R$ ${precoNum.toFixed(2).replace('.', ',')}</span>
             </div>
-            <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${whatsMsg}" target="_blank" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold flex items-center gap-2">
-              <i class="fa-brands fa-whatsapp text-lg"></i> Encomendar no WhatsApp
+            <a href="${INSTAGRAM_DM_URL}" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-gradient-to-r from-pink-600 via-rose-500 to-amber-500 hover:opacity-95 text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-sm">
+              <i class="fa-brands fa-instagram text-base"></i> Faça seu pedido
             </a>
           </div>
         </div>
@@ -1225,17 +1238,122 @@
       }
     }
 
+    const salesAccordionState = {
+      months: {},
+      days: {},
+      initialized: false
+    };
+
+    function extractSaleDateParts(venda) {
+      const raw = String(venda.data_hora || venda.data || '').trim();
+      let year = '0000';
+      let month = '00';
+      let day = '00';
+      let timePart = venda.hora ? String(venda.hora).trim() : '';
+
+      const brMatch = raw.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}:\d{2}(?::\d{2})?))?/);
+      const isoMatch = raw.match(/(\d{4})-(\d{1,2})-(\d{1,2})(?:[T\s]+(\d{1,2}:\d{2}(?::\d{2})?))?/);
+
+      if (brMatch) {
+        day = brMatch[1].padStart(2, '0');
+        month = brMatch[2].padStart(2, '0');
+        year = brMatch[3];
+        if (brMatch[4]) timePart = brMatch[4];
+      } else if (isoMatch) {
+        year = isoMatch[1];
+        month = isoMatch[2].padStart(2, '0');
+        day = isoMatch[3].padStart(2, '0');
+        if (isoMatch[4]) timePart = isoMatch[4];
+      } else {
+        const parsed = new Date(raw);
+        if (!Number.isNaN(parsed.getTime())) {
+          year = String(parsed.getFullYear());
+          month = String(parsed.getMonth() + 1).padStart(2, '0');
+          day = String(parsed.getDate()).padStart(2, '0');
+          timePart = parsed.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        }
+      }
+
+      const monthKey = `${year}-${month}`;
+      const dayKey = `${year}-${month}-${day}`;
+      const monthNames = {
+        '01': 'Janeiro', '02': 'Fevereiro', '03': 'Março', '04': 'Abril',
+        '05': 'Maio', '06': 'Junho', '07': 'Julho', '08': 'Agosto',
+        '09': 'Setembro', '10': 'Outubro', '11': 'Novembro', '12': 'Dezembro'
+      };
+
+      const monthLabel = monthNames[month]
+        ? `${monthNames[month]} / ${year}`
+        : (raw || 'Sem data');
+      const dayLabel = (day !== '00' && month !== '00' && year !== '0000')
+        ? `${day}/${month}/${year}`
+        : (raw || 'Data não informada');
+
+      return {
+        monthKey,
+        monthLabel,
+        dayKey,
+        dayLabel,
+        displayDateTime: timePart ? `${dayLabel} ${timePart}` : (raw || '-')
+      };
+    }
+
+    function extractSaleItemsCount(venda) {
+      if (Array.isArray(venda.itens)) {
+        const sumArr = venda.itens.reduce((acc, it) => acc + (parseInt(it.qtd, 10) || 1), 0);
+        if (sumArr > 0) return sumArr;
+      }
+
+      const resumo = String(venda.itens_resumo || '').trim();
+      if (!resumo) return 0;
+
+      const qtyMatches = [...resumo.matchAll(/(?:^|[,;|\n])\s*(\d+)\s*[xX]\s+/g)];
+      if (qtyMatches.length > 0) {
+        return qtyMatches.reduce((acc, m) => acc + (parseInt(m[1], 10) || 0), 0);
+      }
+
+      const parenMatches = [...resumo.matchAll(/\((\d+)\s*(?:un|und|pc|pcs|itens?)?\)/gi)];
+      if (parenMatches.length > 0) {
+        return parenMatches.reduce((acc, m) => acc + (parseInt(m[1], 10) || 0), 0);
+      }
+
+      return resumo.split(',').filter(part => part.trim().length > 0).length;
+    }
+
+    function formatBRL(value) {
+      return `R$ ${Number(value || 0).toFixed(2).replace('.', ',')}`;
+    }
+
+    function toggleSalesMonth(monthKey) {
+      salesAccordionState.months[monthKey] = !salesAccordionState.months[monthKey];
+      renderSalesTable();
+    }
+
+    function toggleSalesDay(dayKey) {
+      salesAccordionState.days[dayKey] = !salesAccordionState.days[dayKey];
+      renderSalesTable();
+    }
+
+    function setAllSalesGroupsExpanded(expanded) {
+      const vendasList = Array.isArray(state.vendas) ? state.vendas : [];
+      vendasList.forEach(v => {
+        const parts = extractSaleDateParts(v);
+        salesAccordionState.months[parts.monthKey] = expanded;
+        salesAccordionState.days[parts.dayKey] = expanded;
+      });
+      salesAccordionState.initialized = true;
+      renderSalesTable();
+    }
+
     function renderSalesTable() {
-      const tbody = document.getElementById('sales-table-body');
+      const container = document.getElementById('sales-history-tree');
       const vendasList = Array.isArray(state.vendas) ? state.vendas : [];
 
       if (vendasList.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="5" class="py-8 px-4 text-center text-xs text-slate-400">
-              Nenhuma venda encontrada na aba "vendas".
-            </td>
-          </tr>
+        container.innerHTML = `
+          <div class="py-10 px-4 text-center text-xs text-slate-400 border border-dashed border-slate-200 rounded-xl">
+            Nenhuma venda encontrada na aba "vendas".
+          </div>
         `;
         document.getElementById('stat-total-revenue').textContent = 'R$ 0,00';
         document.getElementById('stat-total-sales').textContent = '0';
@@ -1244,33 +1362,181 @@
       }
 
       let totalRev = 0;
+      const monthsMap = new Map();
 
-      tbody.innerHTML = vendasList.map(v => {
+      vendasList.forEach(v => {
         const val = parseNumberBR(v.total_final);
         const desc = parseNumberBR(v.desconto);
+        const itemsCount = extractSaleItemsCount(v);
+        const parts = extractSaleDateParts(v);
         totalRev += val;
-        const dataExibicao = v.data_hora || [v.data, v.hora].filter(Boolean).join(' ') || '-';
-        const itensExibicao = v.itens_resumo || '-';
-        const pgtoExibicao = v.forma_pagamento || '-';
+
+        if (!salesAccordionState.initialized) {
+          salesAccordionState.months[parts.monthKey] = true;
+          salesAccordionState.days[parts.dayKey] = true;
+        } else {
+          if (salesAccordionState.months[parts.monthKey] === undefined) {
+            salesAccordionState.months[parts.monthKey] = true;
+          }
+          if (salesAccordionState.days[parts.dayKey] === undefined) {
+            salesAccordionState.days[parts.dayKey] = true;
+          }
+        }
+
+        if (!monthsMap.has(parts.monthKey)) {
+          monthsMap.set(parts.monthKey, {
+            monthKey: parts.monthKey,
+            monthLabel: parts.monthLabel,
+            salesCount: 0,
+            itemsCount: 0,
+            totalAmount: 0,
+            daysMap: new Map()
+          });
+        }
+
+        const monthObj = monthsMap.get(parts.monthKey);
+        monthObj.salesCount += 1;
+        monthObj.itemsCount += itemsCount;
+        monthObj.totalAmount += val;
+
+        if (!monthObj.daysMap.has(parts.dayKey)) {
+          monthObj.daysMap.set(parts.dayKey, {
+            dayKey: parts.dayKey,
+            dayLabel: parts.dayLabel,
+            salesCount: 0,
+            itemsCount: 0,
+            totalAmount: 0,
+            sales: []
+          });
+        }
+
+        const dayObj = monthObj.daysMap.get(parts.dayKey);
+        dayObj.salesCount += 1;
+        dayObj.itemsCount += itemsCount;
+        dayObj.totalAmount += val;
+        dayObj.sales.push({
+          raw: v,
+          val,
+          desc,
+          itemsCount,
+          displayDateTime: parts.displayDateTime
+        });
+      });
+
+      salesAccordionState.initialized = true;
+
+      const sortedMonths = Array.from(monthsMap.values()).sort((a, b) => b.monthKey.localeCompare(a.monthKey));
+
+      container.innerHTML = sortedMonths.map(m => {
+        const isMonthOpen = Boolean(salesAccordionState.months[m.monthKey]);
+        const sortedDays = Array.from(m.daysMap.values()).sort((a, b) => b.dayKey.localeCompare(a.dayKey));
+
+        const daysHtml = sortedDays.map(d => {
+          const isDayOpen = Boolean(salesAccordionState.days[d.dayKey]);
+
+          const rowsHtml = d.sales.map(({ raw, val, desc, itemsCount, displayDateTime }) => {
+            const itensExibicao = raw.itens_resumo || '-';
+            const pgtoExibicao = raw.forma_pagamento || '-';
+
+            return `
+              <tr class="hover:bg-slate-50/80">
+                <td class="py-3 px-4">
+                  <span class="font-bold text-slate-800 block">${raw.id_venda || '-'}</span>
+                  <span class="text-[11px] text-slate-400">${displayDateTime}</span>
+                </td>
+                <td class="py-3 px-4 text-slate-700">${itensExibicao}</td>
+                <td class="py-3 px-4 text-center font-bold text-slate-800">${itemsCount}</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-slate-100 font-semibold">${pgtoExibicao}</span></td>
+                <td class="py-3 px-4 text-slate-500">${formatBRL(desc)}</td>
+                <td class="py-3 px-4 text-right font-extrabold text-emerald-600">${formatBRL(val)}</td>
+              </tr>
+            `;
+          }).join('');
+
+          return `
+            <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+              <button
+                type="button"
+                onclick="toggleSalesDay('${d.dayKey}')"
+                class="w-full px-4 py-3 bg-slate-50 hover:bg-slate-100/80 flex flex-wrap items-center justify-between gap-2 text-left transition"
+              >
+                <div class="flex items-center gap-2.5">
+                  <i class="fa-solid ${isDayOpen ? 'fa-chevron-down' : 'fa-chevron-right'} text-xs text-slate-500 w-3"></i>
+                  <span class="font-bold text-xs sm:text-sm text-slate-800">Dia ${d.dayLabel}</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <span class="px-2.5 py-0.5 rounded-full bg-slate-200/80 text-slate-700 font-semibold">
+                    ${d.salesCount} ${d.salesCount === 1 ? 'venda' : 'vendas'}
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-bold">
+                    ${d.itemsCount} ${d.itemsCount === 1 ? 'item' : 'itens'}
+                  </span>
+                  <span class="font-extrabold text-emerald-600">
+                    ${formatBRL(d.totalAmount)}
+                  </span>
+                </div>
+              </button>
+
+              ${isDayOpen ? `
+                <div class="overflow-x-auto border-t border-slate-200">
+                  <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr class="bg-white border-b border-slate-100 text-slate-400 uppercase text-[11px]">
+                        <th class="py-2.5 px-4">ID / Horário</th>
+                        <th class="py-2.5 px-4">Itens Vendidos</th>
+                        <th class="py-2.5 px-4 text-center">Qtd. Itens</th>
+                        <th class="py-2.5 px-4">Pagamento</th>
+                        <th class="py-2.5 px-4">Desconto</th>
+                        <th class="py-2.5 px-4 text-right">Valor da Venda</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                      ${rowsHtml}
+                    </tbody>
+                  </table>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
 
         return `
-          <tr class="hover:bg-slate-50">
-            <td class="py-3 px-4">
-              <span class="font-bold text-slate-800 block">${v.id_venda || '-'}</span>
-              <span class="text-[11px] text-slate-400">${dataExibicao}</span>
-            </td>
-            <td class="py-3 px-4 text-slate-700 max-w-xs">${itensExibicao}</td>
-            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-slate-100 font-semibold">${pgtoExibicao}</span></td>
-            <td class="py-3 px-4 text-slate-500">R$ ${desc.toFixed(2).replace('.', ',')}</td>
-            <td class="py-3 px-4 text-right font-extrabold text-emerald-600">R$ ${val.toFixed(2).replace('.', ',')}</td>
-          </tr>
+          <div class="border border-slate-200 rounded-2xl bg-slate-50/40 overflow-hidden">
+            <button
+              type="button"
+              onclick="toggleSalesMonth('${m.monthKey}')"
+              class="w-full px-4 sm:px-5 py-3.5 bg-slate-900 hover:bg-slate-800 text-white flex flex-wrap items-center justify-between gap-3 text-left transition"
+            >
+              <div class="flex items-center gap-2.5">
+                <i class="fa-solid ${isMonthOpen ? 'fa-chevron-down' : 'fa-chevron-right'} text-xs text-indigo-400 w-3"></i>
+                <span class="font-extrabold text-sm tracking-tight">${m.monthLabel}</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="px-2.5 py-1 rounded-full bg-white/10 text-slate-100 font-semibold">
+                  ${m.salesCount} ${m.salesCount === 1 ? 'venda' : 'vendas'}
+                </span>
+                <span class="px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-200 font-bold">
+                  ${m.itemsCount} ${m.itemsCount === 1 ? 'item' : 'itens'}
+                </span>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-extrabold">
+                  ${formatBRL(m.totalAmount)}
+                </span>
+              </div>
+            </button>
+
+            ${isMonthOpen ? `
+              <div class="p-3 sm:p-4 space-y-3">
+                ${daysHtml}
+              </div>
+            ` : ''}
+          </div>
         `;
       }).join('');
 
-      document.getElementById('stat-total-revenue').textContent = `R$ ${totalRev.toFixed(2).replace('.', ',')}`;
+      document.getElementById('stat-total-revenue').textContent = formatBRL(totalRev);
       document.getElementById('stat-total-sales').textContent = vendasList.length;
       const avg = vendasList.length ? (totalRev / vendasList.length) : 0;
-      document.getElementById('stat-avg-ticket').textContent = `R$ ${avg.toFixed(2).replace('.', ',')}`;
+      document.getElementById('stat-avg-ticket').textContent = formatBRL(avg);
     }
 
     function exportSalesCSV() {
