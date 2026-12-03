@@ -33,13 +33,13 @@
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
-      <a href="#view-catalogo" onclick="switchTab('catalogo')" class="flex items-center gap-2.5 min-w-0 shrink-0">
-        <img
-          src="logo.png"
-          alt="Logo Cascavel 3D Maker"
-          class="w-10 h-10 rounded-xl object-cover"
-        />
-      </a>
+        <a href="#view-catalogo" onclick="switchTab('catalogo')" class="flex items-center gap-2.5 min-w-0 shrink-0">
+          <img
+            src="logo.png"
+            alt="Logo Cascavel 3D Maker"
+            class="w-10 h-10 rounded-xl object-cover"
+          />
+        </a>
         <div class="min-w-0">
           <h1 class="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 leading-none truncate">
             Cascavel <span class="text-indigo-600">3D Maker</span>
@@ -47,8 +47,6 @@
           <p class="text-[11px] text-slate-500 font-medium mt-0.5 truncate">Impressões 3D Personalizadas</p>
         </div>
       </div>
-
-
 
       <nav class="hidden md:flex items-center bg-slate-100 p-1 rounded-xl">
         <button onclick="switchTab('catalogo')" id="tab-btn-catalogo" class="tab-btn px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-indigo-600 shadow-sm transition">
@@ -104,7 +102,7 @@
             />
           </div>
           <label class="inline-flex items-center gap-2 px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 cursor-pointer select-none">
-            <input type="checkbox" id="filter-available" onchange="renderCatalog()" checked class="rounded text-indigo-600 focus:ring-indigo-500" />
+            <input type="checkbox" id="filter-available" onchange="onAvailabilityFilterChange()" checked class="rounded text-indigo-600 focus:ring-indigo-500" />
             Apenas disponíveis
           </label>
         </div>
@@ -209,8 +207,6 @@
 
         <div id="sales-history-tree" class="p-4 sm:p-6 space-y-4"></div>
       </div>
-
-      </div>
     </section>
 
     <section id="view-estoque" class="hidden space-y-6">
@@ -220,9 +216,6 @@
           <p class="text-xs text-slate-500">Adicione, edite ou exclua itens diretamente na aba <code class="bg-slate-100 px-1.5 py-0.5 rounded text-indigo-600">produtos</code> do Google Drive.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
-          <!-- <button onclick="openConfigModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold flex items-center gap-2">
-            <i class="fa-brands fa-google-drive text-emerald-600"></i> URL da Planilha
-          </button> -->
           <button onclick="openCategoriesModal()" class="px-4 py-2.5 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center gap-2">
             <i class="fa-solid fa-tags"></i> Editar Tipos & Temas
           </button>
@@ -253,7 +246,6 @@
 
   </main>
 
-  <!-- BOTÃO FLUTUANTE DO CARRINHO PDV (MINIMIZADO) -->
   <button
     id="floating-cart-btn"
     onclick="expandFloatingPDV()"
@@ -270,7 +262,6 @@
     <span class="text-xs font-bold tracking-wide">PDV</span>
   </button>
 
-  <!-- PAINEL FLUTUANTE EXPANDIDO DO PDV -->
   <aside
     id="pdv-floating-panel"
     class="admin-only hidden fixed bottom-4 right-4 left-4 sm:left-auto sm:w-96 z-50 bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[82vh]"
@@ -454,50 +445,27 @@
     </div>
   </div>
 
-  <div id="modal-config" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
-      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
-        <h3 class="font-bold text-base">Conectar Planilha do Google Drive</h3>
-        <button onclick="closeModal('modal-config')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
-      </div>
-      <div class="p-6 space-y-4">
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">URL do Web App (Google Apps Script)</label>
-          <input type="url" id="sheet-api-url-input" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-xs font-mono" />
-          <p class="text-[11px] text-slate-500 mt-1.5">
-            ID de implantação atual: <code class="bg-slate-100 px-1 rounded">AKfycbzlVlnYUjIKyPGlgIzjNKHbZ-fedKQY5KecMHeK7IuMpJuIOLiX3pLnG-iqp3Fqcg5btw</code>.
-          </p>
-        </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button onclick="closeModal('modal-config')" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-600">Fechar</button>
-          <button onclick="saveApiUrl()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Salvar & Sincronizar</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <div id="modal-details" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden" id="modal-details-content"></div>
   </div>
 
   <script>
-    const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbzlVlnYUjIKyPGlgIzjNKHbZ-fedKQY5KecMHeK7IuMpJuIOLiX3pLnG-iqp3Fqcg5btw/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbzlVlnYUjIKyPGlgIzjNKHbZ-fedKQY5KecMHeK7IuMpJuIOLiX3pLnG-iqp3Fqcg5btw/exec";
     const ADMIN_PIN = "1234";
     const INSTAGRAM_DM_URL = "https://ig.me/m/cascavel3dmaker";
 
-    function readStorage(store, key, fallback = null) {
+    function readSessionFlag(key) {
       try {
-        const val = store.getItem(key);
-        return val !== null ? val : fallback;
+        return sessionStorage.getItem(key) === 'true';
       } catch (e) {
-        return fallback;
+        return false;
       }
     }
 
-    function writeStorage(store, key, value) {
+    function writeSessionFlag(key, value) {
       try {
-        if (value === null) store.removeItem(key);
-        else store.setItem(key, value);
+        if (value) sessionStorage.setItem(key, 'true');
+        else sessionStorage.removeItem(key);
       } catch (e) {}
     }
 
@@ -513,9 +481,12 @@
       return isNaN(num) ? 0 : num;
     }
 
-    let state = {
-      apiUrl: readStorage(localStorage, 'catalogo3d_api_url', DEFAULT_API_URL),
-      isAdmin: readStorage(sessionStorage, 'catalogo3d_admin') === 'true',
+    function formatBRL(value) {
+      return `R$ ${Number(value || 0).toFixed(2).replace('.', ',')}`;
+    }
+
+    const state = {
+      isAdmin: readSessionFlag('catalogo3d_admin'),
       pdvExpanded: false,
       selectedTipo: 'Todos',
       selectedTema: 'Todos',
@@ -531,37 +502,21 @@
       renderFilters();
       renderCatalog();
       renderCart();
-      if (state.apiUrl) {
-        syncFromGoogleSheet();
-      }
+      syncFromGoogleSheet();
     });
 
     async function syncFromGoogleSheet() {
-      if (!state.apiUrl) {
-        setSyncStatus('local', 'Modo Local (Configure a URL da Planilha Google no Modo Feira)');
-        return;
-      }
-
       setSyncStatus('loading', 'Sincronizando com Google Drive...');
       try {
-        const sep = state.apiUrl.includes('?') ? '&' : '?';
-        const response = await fetch(`${state.apiUrl}${sep}_t=${Date.now()}`, {
+        const sep = API_URL.includes('?') ? '&' : '?';
+        const response = await fetch(`${API_URL}${sep}_t=${Date.now()}`, {
           method: 'GET',
           redirect: 'follow'
         });
 
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`);
-        }
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
-        const rawText = await response.text();
-        let data;
-        try {
-          data = JSON.parse(rawText);
-        } catch (parseErr) {
-          throw new Error('Resposta não é JSON (verifique se "Quem tem acesso" está em Qualquer pessoa)');
-        }
-
+        const data = JSON.parse(await response.text());
         if (data.status === 'success') {
           state.produtos = data.produtos || [];
           if (Array.isArray(data.tipos) && data.tipos.length) state.tipos = data.tipos;
@@ -583,31 +538,23 @@
     }
 
     async function postToSheet(payload) {
-      if (!state.apiUrl) {
-        alert('Configure primeiro a URL da Planilha Google em "Produtos & Categorias > URL da Planilha".');
-        return null;
-      }
       setSyncStatus('loading', 'Salvando na planilha do Google Drive...');
       try {
-        const response = await fetch(state.apiUrl, {
+        const response = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload),
           redirect: 'follow'
         });
 
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`);
-        }
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
-        const rawText = await response.text();
-        const res = JSON.parse(rawText);
+        const res = JSON.parse(await response.text());
         if (res.status === 'success') {
           setSyncStatus('connected', 'Dados salvos na planilha com sucesso!');
           return res;
-        } else {
-          throw new Error(res.message || 'Falha ao salvar');
         }
+        throw new Error(res.message || 'Falha ao salvar');
       } catch (err) {
         setSyncStatus('error', `Erro ao gravar: ${err.message}`);
         alert('Erro ao comunicar com a planilha: ' + err.message);
@@ -630,7 +577,7 @@
       if (state.isAdmin) {
         state.isAdmin = false;
         state.pdvExpanded = false;
-        writeStorage(sessionStorage, 'catalogo3d_admin', null);
+        writeSessionFlag('catalogo3d_admin', false);
         switchTab('catalogo');
         updateAdminUI();
       } else {
@@ -638,7 +585,7 @@
         if (pin === ADMIN_PIN) {
           state.isAdmin = true;
           state.pdvExpanded = false;
-          writeStorage(sessionStorage, 'catalogo3d_admin', 'true');
+          writeSessionFlag('catalogo3d_admin', true);
           updateAdminUI();
           renderAdminProductsTable();
           renderSalesTable();
@@ -680,10 +627,7 @@
 
     function updateAdminUI() {
       const adminEls = document.querySelectorAll('.admin-only:not(#floating-cart-btn):not(#pdv-floating-panel)');
-      adminEls.forEach(el => {
-        if (state.isAdmin) el.classList.remove('hidden');
-        else el.classList.add('hidden');
-      });
+      adminEls.forEach(el => el.classList.toggle('hidden', !state.isAdmin));
 
       const icon = document.getElementById('admin-lock-icon');
       const text = document.getElementById('admin-btn-text');
@@ -718,11 +662,73 @@
         activeBtn.classList.add('bg-white', 'text-indigo-600', 'shadow-sm');
         activeBtn.classList.remove('text-slate-600');
       }
-      if (tabName === 'vendas') {
-        renderSalesTable();
-      } else if (tabName === 'estoque') {
-        renderAdminProductsTable();
-      }
+      if (tabName === 'vendas') renderSalesTable();
+      else if (tabName === 'estoque') renderAdminProductsTable();
+    }
+
+    function escapeHtmlAttr(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function getSortedFilterCounts() {
+      const onlyAvailable = document.getElementById('filter-available')?.checked ?? true;
+      const baseProducts = onlyAvailable
+        ? state.produtos.filter(p => Boolean(p.disponivel))
+        : state.produtos;
+
+      const tipoCounts = new Map();
+      const temaCounts = new Map();
+
+      state.tipos.forEach(t => { if (t) tipoCounts.set(String(t).trim(), 0); });
+      state.temas.forEach(t => { if (t) temaCounts.set(String(t).trim(), 0); });
+
+      baseProducts.forEach(p => {
+        const tipo = String(p.tipo || '').trim();
+        const tema = String(p.tema || '').trim();
+        if (tipo) tipoCounts.set(tipo, (tipoCounts.get(tipo) || 0) + 1);
+        if (tema) temaCounts.set(tema, (temaCounts.get(tema) || 0) + 1);
+      });
+
+      const sortDesc = (entries) => entries
+        .map(([name, count]) => ({ name, count }))
+        .sort((a, b) => (b.count - a.count) || a.name.localeCompare(b.name, 'pt-BR'));
+
+      return {
+        totalCount: baseProducts.length,
+        tipos: sortDesc(Array.from(tipoCounts.entries())),
+        temas: sortDesc(Array.from(temaCounts.entries()))
+      };
+    }
+
+    function buildFilterChipHTML(category, value, label, count, isSelected, accent = 'indigo') {
+      const activeStyles = accent === 'violet'
+        ? 'bg-violet-600 text-white border-violet-600 shadow-sm shadow-violet-200/70'
+        : 'bg-indigo-600 text-white border-indigo-600 shadow-sm shadow-indigo-200/70';
+
+      const inactiveStyles = accent === 'violet'
+        ? 'bg-white text-slate-700 border-slate-200/90 hover:border-violet-300 hover:bg-violet-50/40 hover:text-slate-900'
+        : 'bg-white text-slate-700 border-slate-200/90 hover:border-indigo-300 hover:bg-indigo-50/40 hover:text-slate-900';
+
+      const badgeStyles = isSelected
+        ? 'bg-white/20 text-white'
+        : 'bg-slate-100 text-slate-500 group-hover:bg-slate-200/80 group-hover:text-slate-700';
+
+      const zeroOpacity = count === 0 && !isSelected ? 'opacity-50' : '';
+
+      return `
+        <button
+          type="button"
+          data-filter-cat="${category}"
+          data-filter-val="${escapeHtmlAttr(value)}"
+          onclick="selectFilterFromBtn(this)"
+          class="group inline-flex items-center gap-2 pl-3.5 pr-2 py-1.5 rounded-full border text-xs font-semibold whitespace-nowrap transition-all duration-150 active:scale-95 ${isSelected ? activeStyles : inactiveStyles} ${zeroOpacity}"
+        >
+          <span>${label}</span>
+          <span class="min-w-[1.35rem] h-5 px-1.5 rounded-full text-[10px] font-bold tabular-nums inline-flex items-center justify-center transition-colors ${badgeStyles}">
+            ${count}
+          </span>
+        </button>
+      `;
     }
 
     function renderFilters() {
@@ -731,49 +737,32 @@
       const tiposContainer = document.getElementById('filter-tipos-container');
       const temasContainer = document.getElementById('filter-temas-container');
 
-      tiposFixed.innerHTML = `
-        <button onclick="selectFilter('tipo', 'Todos')"
-          class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${
-            state.selectedTipo === 'Todos'
-              ? 'bg-indigo-600 text-white shadow-sm'
-              : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-          }">
-          Todos
-        </button>
-      `;
+      const { totalCount, tipos, temas } = getSortedFilterCounts();
 
-      temasFixed.innerHTML = `
-        <button onclick="selectFilter('tema', 'Todos')"
-          class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${
-            state.selectedTema === 'Todos'
-              ? 'bg-indigo-600 text-white shadow-sm'
-              : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-          }">
-          Todos
-        </button>
-      `;
+      tiposFixed.innerHTML = buildFilterChipHTML('tipo', 'Todos', 'Todos', totalCount, state.selectedTipo === 'Todos', 'indigo');
+      temasFixed.innerHTML = buildFilterChipHTML('tema', 'Todos', 'Todos', totalCount, state.selectedTema === 'Todos', 'violet');
 
-      tiposContainer.innerHTML = state.tipos.map(tipo => `
-        <button onclick="selectFilter('tipo', '${tipo}')"
-          class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${
-            state.selectedTipo === tipo
-              ? 'bg-indigo-600 text-white shadow-sm'
-              : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-          }">
-          ${tipo}
-        </button>
-      `).join('');
+      tiposContainer.innerHTML = tipos
+        .map(({ name, count }) => buildFilterChipHTML('tipo', name, name, count, state.selectedTipo === name, 'indigo'))
+        .join('');
 
-      temasContainer.innerHTML = state.temas.map(tema => `
-        <button onclick="selectFilter('tema', '${tema}')"
-          class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${
-            state.selectedTema === tema
-              ? 'bg-indigo-600 text-white shadow-sm'
-              : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-          }">
-          ${tema}
-        </button>
-      `).join('');
+      temasContainer.innerHTML = temas
+        .map(({ name, count }) => buildFilterChipHTML('tema', name, name, count, state.selectedTema === name, 'violet'))
+        .join('');
+    }
+
+    function selectFilterFromBtn(btn) {
+      const category = btn.getAttribute('data-filter-cat');
+      const value = btn.getAttribute('data-filter-val');
+      if (category === 'tipo') state.selectedTipo = value;
+      if (category === 'tema') state.selectedTema = value;
+      renderFilters();
+      renderCatalog();
+    }
+
+    function onAvailabilityFilterChange() {
+      renderFilters();
+      renderCatalog();
     }
 
     function scrollFilterTrack(group, direction) {
@@ -782,13 +771,6 @@
       if (!track) return;
       const step = Math.max(140, Math.round(track.clientWidth * 0.65));
       track.scrollBy({ left: direction * step, behavior: 'smooth' });
-    }
-
-    function selectFilter(category, value) {
-      if (category === 'tipo') state.selectedTipo = value;
-      if (category === 'tema') state.selectedTema = value;
-      renderFilters();
-      renderCatalog();
     }
 
     function resetFilters() {
@@ -809,8 +791,8 @@
 
       const filtered = state.produtos.filter(p => {
         if (onlyAvailable && !p.disponivel) return false;
-        if (state.selectedTipo !== 'Todos' && p.tipo !== state.selectedTipo) return false;
-        if (state.selectedTema !== 'Todos' && p.tema !== state.selectedTema) return false;
+        if (state.selectedTipo !== 'Todos' && String(p.tipo || '').trim() !== state.selectedTipo) return false;
+        if (state.selectedTema !== 'Todos' && String(p.tema || '').trim() !== state.selectedTema) return false;
         if (query) {
           const hay = `${p.descricao || ''} ${p.nome || ''} ${p.id || ''} ${p.tipo || ''} ${p.tema || ''} ${p.material || ''}`.toLowerCase();
           if (!hay.includes(query)) return false;
@@ -840,7 +822,7 @@
         return `
           <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col card-hover">
             <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden cursor-pointer group" onclick="openDetailsModal('${p.id}')">
-              <img src="${imgUrl}" alt="${tituloCard}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+              <img src="${imgUrl}" alt="${escapeHtmlAttr(tituloCard)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
               <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
                 <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-indigo-600/90 text-white backdrop-blur-sm">${p.tipo}</span>
                 <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-indigo-600/90 text-white backdrop-blur-sm">${p.tema}</span>
@@ -857,7 +839,7 @@
               <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
                 <div>
                   <span class="block text-[10px] text-slate-400 font-semibold uppercase">Valor</span>
-                  <span class="text-base font-extrabold text-slate-900">R$ ${precoNum.toFixed(2).replace('.', ',')}</span>
+                  <span class="text-base font-extrabold text-slate-900">${formatBRL(precoNum)}</span>
                 </div>
 
                 ${state.isAdmin ? `
@@ -885,7 +867,7 @@
 
       document.getElementById('modal-details-content').innerHTML = `
         <div class="relative aspect-video bg-slate-100">
-          <img src="${imgUrl}" alt="${tituloCard}" class="w-full h-full object-cover" />
+          <img src="${imgUrl}" alt="${escapeHtmlAttr(tituloCard)}" class="w-full h-full object-cover" />
           <button onclick="closeModal('modal-details')" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-slate-900/70 text-white flex items-center justify-center hover:bg-slate-900">
             <i class="fa-solid fa-xmark"></i>
           </button>
@@ -901,7 +883,7 @@
           <div class="pt-4 border-t border-slate-200 flex items-center justify-between gap-2">
             <div>
               <span class="text-xs text-slate-400 block">Preço unitário</span>
-              <span class="text-2xl font-extrabold text-slate-900">R$ ${precoNum.toFixed(2).replace('.', ',')}</span>
+              <span class="text-2xl font-extrabold text-slate-900">${formatBRL(precoNum)}</span>
             </div>
             <a href="${INSTAGRAM_DM_URL}" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-gradient-to-r from-pink-600 via-rose-500 to-amber-500 hover:opacity-95 text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-sm">
               <i class="fa-brands fa-instagram text-base"></i> Faça seu pedido
@@ -941,16 +923,11 @@
       renderCart();
     }
 
-    function updateCartBadges() {
-      const totalQtd = state.cart.reduce((sum, item) => sum + (parseInt(item.qtd, 10) || 0), 0);
-      const floatBadge = document.getElementById('floating-cart-badge');
-      const panelBadge = document.getElementById('panel-cart-badge');
-      if (floatBadge) floatBadge.textContent = totalQtd;
-      if (panelBadge) panelBadge.textContent = `${totalQtd} ${totalQtd === 1 ? 'item' : 'itens'}`;
-    }
-
     function renderCart() {
-      updateCartBadges();
+      const totalQtd = state.cart.reduce((sum, item) => sum + (parseInt(item.qtd, 10) || 0), 0);
+      document.getElementById('floating-cart-badge').textContent = totalQtd;
+      document.getElementById('panel-cart-badge').textContent = `${totalQtd} ${totalQtd === 1 ? 'item' : 'itens'}`;
+
       const container = document.getElementById('cart-items-container');
       if (state.cart.length === 0) {
         container.innerHTML = `<p class="text-center text-xs text-slate-400 py-6">Clique em "+ Vender" nos produtos para montar o pedido.</p>`;
@@ -962,14 +939,14 @@
         <div class="py-2.5 flex items-center justify-between gap-2">
           <div class="flex-1 min-w-0">
             <p class="text-xs font-bold text-slate-800 truncate">${item.descricao || item.nome}</p>
-            <p class="text-[11px] text-slate-500">R$ ${item.preco.toFixed(2)} un.</p>
+            <p class="text-[11px] text-slate-500">${formatBRL(item.preco)} un.</p>
           </div>
           <div class="flex items-center gap-1.5">
             <button onclick="updateCartQty('${item.id}', -1)" class="w-6 h-6 rounded-md bg-slate-100 hover:bg-slate-200 text-xs font-bold">-</button>
             <span class="w-5 text-center text-xs font-bold">${item.qtd}</span>
             <button onclick="updateCartQty('${item.id}', 1)" class="w-6 h-6 rounded-md bg-slate-100 hover:bg-slate-200 text-xs font-bold">+</button>
           </div>
-          <span class="text-xs font-extrabold text-slate-900 w-16 text-right">R$ ${(item.preco * item.qtd).toFixed(2)}</span>
+          <span class="text-xs font-extrabold text-slate-900 w-16 text-right">${formatBRL(item.preco * item.qtd)}</span>
         </div>
       `).join('');
 
@@ -977,22 +954,20 @@
     }
 
     function getDiscountCalculation(subtotal) {
-      const inputEl = document.getElementById('cart-discount');
-      let rawPercent = parseNumberBR(inputEl ? inputEl.value : 0);
-      if (rawPercent < 0) rawPercent = 0;
-      if (rawPercent > 100) rawPercent = 100;
+      let rawPercent = parseNumberBR(document.getElementById('cart-discount')?.value || 0);
+      rawPercent = Math.min(100, Math.max(0, rawPercent));
       const discountAmount = subtotal * (rawPercent / 100);
       const total = Math.max(0, subtotal - discountAmount);
-      return { percent: rawPercent, discountAmount, total };
+      return { discountAmount, total };
     }
 
     function updateCartTotals() {
       const subtotal = state.cart.reduce((sum, i) => sum + (i.preco * i.qtd), 0);
       const { discountAmount, total } = getDiscountCalculation(subtotal);
 
-      document.getElementById('cart-subtotal').textContent = `R$ ${subtotal.toFixed(2).replace('.', ',')}`;
-      document.getElementById('cart-discount-value').textContent = `- R$ ${discountAmount.toFixed(2).replace('.', ',')}`;
-      document.getElementById('cart-total').textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+      document.getElementById('cart-subtotal').textContent = formatBRL(subtotal);
+      document.getElementById('cart-discount-value').textContent = `- ${formatBRL(discountAmount)}`;
+      document.getElementById('cart-total').textContent = formatBRL(total);
     }
 
     async function finalizeSale() {
@@ -1048,7 +1023,7 @@
               <span class="px-2 py-0.5 rounded bg-violet-50 text-violet-700 font-semibold ml-1">${p.tema}</span>
             </td>
             <td class="py-3 px-4 text-slate-600">${p.material || '-'}</td>
-            <td class="py-3 px-4 font-bold text-slate-900">R$ ${parseNumberBR(p.preco).toFixed(2)}</td>
+            <td class="py-3 px-4 font-bold text-slate-900">${formatBRL(parseNumberBR(p.preco))}</td>
             <td class="py-3 px-4">
               ${p.disponivel
                 ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold">Disponível</span>'
@@ -1058,7 +1033,7 @@
               <button onclick="openProductFormModal('${p.id}')" class="text-indigo-600 hover:text-indigo-800 font-bold" title="Editar">
                 <i class="fa-solid fa-pen-to-square"></i>
               </button>
-              <button onclick="deleteProduct('${p.id}', '${tituloCard.replace(/'/g, "\\'")}')" class="text-rose-600 hover:text-rose-800 font-bold" title="Excluir">
+              <button onclick="deleteProduct('${p.id}', '${tituloCard.replace(/'/g, "\'")}')" class="text-rose-600 hover:text-rose-800 font-bold" title="Excluir">
                 <i class="fa-solid fa-trash"></i>
               </button>
             </td>
@@ -1073,8 +1048,8 @@
       const currentTipo = selectedTipo || tipoSel.value;
       const currentTema = selectedTema || temaSel.value;
 
-      tipoSel.innerHTML = state.tipos.map(t => `<option value="${t}">${t}</option>`).join('');
-      temaSel.innerHTML = state.temas.map(t => `<option value="${t}">${t}</option>`).join('');
+      tipoSel.innerHTML = state.tipos.map(t => `<option value="${escapeHtmlAttr(t)}">${t}</option>`).join('');
+      temaSel.innerHTML = state.temas.map(t => `<option value="${escapeHtmlAttr(t)}">${t}</option>`).join('');
 
       if (currentTipo && state.tipos.includes(currentTipo)) tipoSel.value = currentTipo;
       if (currentTema && state.temas.includes(currentTema)) temaSel.value = currentTema;
@@ -1282,12 +1257,8 @@
         '09': 'Setembro', '10': 'Outubro', '11': 'Novembro', '12': 'Dezembro'
       };
 
-      const monthLabel = monthNames[month]
-        ? `${monthNames[month]} / ${year}`
-        : (raw || 'Sem data');
-      const dayLabel = (day !== '00' && month !== '00' && year !== '0000')
-        ? `${day}/${month}/${year}`
-        : (raw || 'Data não informada');
+      const monthLabel = monthNames[month] ? `${monthNames[month]} / ${year}` : (raw || 'Sem data');
+      const dayLabel = (day !== '00' && month !== '00' && year !== '0000') ? `${day}/${month}/${year}` : (raw || 'Data não informada');
 
       return {
         monthKey,
@@ -1307,7 +1278,7 @@
       const resumo = String(venda.itens_resumo || '').trim();
       if (!resumo) return 0;
 
-      const qtyMatches = [...resumo.matchAll(/(?:^|[,;|\n])\s*(\d+)\s*[xX]\s+/g)];
+      const qtyMatches = [...resumo.matchAll(/(?:^|[,;|])\s*(\d+)\s*[xX]\s+/g)];
       if (qtyMatches.length > 0) {
         return qtyMatches.reduce((acc, m) => acc + (parseInt(m[1], 10) || 0), 0);
       }
@@ -1318,10 +1289,6 @@
       }
 
       return resumo.split(',').filter(part => part.trim().length > 0).length;
-    }
-
-    function formatBRL(value) {
-      return `R$ ${Number(value || 0).toFixed(2).replace('.', ',')}`;
     }
 
     function toggleSalesMonth(monthKey) {
@@ -1335,8 +1302,7 @@
     }
 
     function setAllSalesGroupsExpanded(expanded) {
-      const vendasList = Array.isArray(state.vendas) ? state.vendas : [];
-      vendasList.forEach(v => {
+      state.vendas.forEach(v => {
         const parts = extractSaleDateParts(v);
         salesAccordionState.months[parts.monthKey] = expanded;
         salesAccordionState.days[parts.dayKey] = expanded;
@@ -1375,12 +1341,8 @@
           salesAccordionState.months[parts.monthKey] = true;
           salesAccordionState.days[parts.dayKey] = true;
         } else {
-          if (salesAccordionState.months[parts.monthKey] === undefined) {
-            salesAccordionState.months[parts.monthKey] = true;
-          }
-          if (salesAccordionState.days[parts.dayKey] === undefined) {
-            salesAccordionState.days[parts.dayKey] = true;
-          }
+          if (salesAccordionState.months[parts.monthKey] === undefined) salesAccordionState.months[parts.monthKey] = true;
+          if (salesAccordionState.days[parts.dayKey] === undefined) salesAccordionState.days[parts.dayKey] = true;
         }
 
         if (!monthsMap.has(parts.monthKey)) {
@@ -1434,24 +1396,19 @@
         const daysHtml = sortedDays.map(d => {
           const isDayOpen = Boolean(salesAccordionState.days[d.dayKey]);
 
-          const rowsHtml = d.sales.map(({ raw, val, desc, itemsCount, displayDateTime }) => {
-            const itensExibicao = raw.itens_resumo || '-';
-            const pgtoExibicao = raw.forma_pagamento || '-';
-
-            return `
-              <tr class="hover:bg-slate-50/80">
-                <td class="py-3 px-4">
-                  <span class="font-bold text-slate-800 block">${raw.id_venda || '-'}</span>
-                  <span class="text-[11px] text-slate-400">${displayDateTime}</span>
-                </td>
-                <td class="py-3 px-4 text-slate-700">${itensExibicao}</td>
-                <td class="py-3 px-4 text-center font-bold text-slate-800">${itemsCount}</td>
-                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-slate-100 font-semibold">${pgtoExibicao}</span></td>
-                <td class="py-3 px-4 text-slate-500">${formatBRL(desc)}</td>
-                <td class="py-3 px-4 text-right font-extrabold text-emerald-600">${formatBRL(val)}</td>
-              </tr>
-            `;
-          }).join('');
+          const rowsHtml = d.sales.map(({ raw, val, desc, itemsCount, displayDateTime }) => `
+            <tr class="hover:bg-slate-50/80">
+              <td class="py-3 px-4">
+                <span class="font-bold text-slate-800 block">${raw.id_venda || '-'}</span>
+                <span class="text-[11px] text-slate-400">${displayDateTime}</span>
+              </td>
+              <td class="py-3 px-4 text-slate-700">${raw.itens_resumo || '-'}</td>
+              <td class="py-3 px-4 text-center font-bold text-slate-800">${itemsCount}</td>
+              <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-slate-100 font-semibold">${raw.forma_pagamento || '-'}</span></td>
+              <td class="py-3 px-4 text-slate-500">${formatBRL(desc)}</td>
+              <td class="py-3 px-4 text-right font-extrabold text-emerald-600">${formatBRL(val)}</td>
+            </tr>
+          `).join('');
 
           return `
             <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
@@ -1535,8 +1492,7 @@
 
       document.getElementById('stat-total-revenue').textContent = formatBRL(totalRev);
       document.getElementById('stat-total-sales').textContent = vendasList.length;
-      const avg = vendasList.length ? (totalRev / vendasList.length) : 0;
-      document.getElementById('stat-avg-ticket').textContent = formatBRL(avg);
+      document.getElementById('stat-avg-ticket').textContent = formatBRL(totalRev / vendasList.length);
     }
 
     function exportSalesCSV() {
@@ -1545,25 +1501,12 @@
       const rows = state.vendas.map(v => [
         v.id_venda, v.data_hora, `"${v.itens_resumo}"`, v.subtotal, v.desconto, v.total_final, v.forma_pagamento, `"${v.observacoes || ''}"`
       ]);
-      const csv = [headers.join(';'), ...rows.map(r => r.join(';'))].join('\n');
-      const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
+      const csv = [headers.join(';'), ...rows.map(r => r.join(';'))].join('');
+      const blob = new Blob(["﻿" + csv], { type: 'text/csv;charset=utf-8;' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
-      link.download = `vendas_catalogo_3d.csv`;
+      link.download = 'vendas_catalogo_3d.csv';
       link.click();
-    }
-
-    function openConfigModal() {
-      document.getElementById('sheet-api-url-input').value = state.apiUrl;
-      document.getElementById('modal-config').classList.remove('hidden');
-    }
-
-    function saveApiUrl() {
-      const url = document.getElementById('sheet-api-url-input').value.trim();
-      state.apiUrl = url;
-      writeStorage(localStorage, 'catalogo3d_api_url', url);
-      closeModal('modal-config');
-      syncFromGoogleSheet();
     }
 
     function closeModal(id) {
